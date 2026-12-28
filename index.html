@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko" data-lang="kr" class="scroll-smooth">
 <head>
@@ -12,27 +11,36 @@
 
   gtag('config', 'G-6K6HZKS1CJ');
 </script>
-
   
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6K6HZKS1CJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6K6HZKS1CJ');
+  </script>
+
   <title>L’OCEAN INTERNATIONAL HOLDINGS | 엘오션인터내셔널 홀딩스</title>
   <meta
     name="description"
-    content="Read the Current. Build the Order. 다각화된 사업을 연결하고 성장시키는 브랜드 지주회사, 엘오션인터내셔널 홀딩스."
+    content="Read the Current. Build the Order. 다양한 사업을 직접 기획하고 운영하는 지주회사, 엘오션인터내셔널 홀딩스."
   />
 
-  <!-- Google Fonts CDN: Cinzel, Jost, Noto Serif/Sans (KR, JP, SC) -->
+  <!-- Google Fonts: Cinzel, Jost, Noto Serif/Sans (KR, JP, SC) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Jost:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+JP:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500;600&family=Noto+Serif+SC:wght@300;400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Jost:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=Noto+Serif+KR:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap"
     rel="stylesheet"
   />
 
   <style>
     /* =====================================================================
-       L’OCEAN INTERNATIONAL HOLDINGS — Exact Brand Identity & Design Tokens
+       L’OCEAN INTERNATIONAL HOLDINGS — Quiet-Luxury Design Tokens
        ===================================================================== */
     :root {
       --bg-primary: #0D0D0C;
@@ -41,21 +49,29 @@
       --ocean-abyss: #111820;
 
       --gold-primary: #EAD7AA;
+      --gold-bright: #FFF4D4;
       --gold-secondary: #C9B07A;
+      --gold-deep: #B99C62;
+
       --text-primary: #F2EDE1;
       --text-secondary: #B5AE9E;
 
-      --border-gold: rgba(234, 215, 170, 0.24);
-      --border-gold-strong: rgba(234, 215, 170, 0.65);
+      --border-gold: rgba(234, 215, 170, 0.22);
+      --border-gold-strong: rgba(234, 215, 170, 0.6);
 
       --font-display: 'Cinzel', Georgia, serif;
-      --font-ui: 'Jost', sans-serif;
+      --font-ui: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-heading: 'Noto Serif KR', 'Cinzel', Georgia, serif;
       --font-body: 'Noto Sans KR', 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
 
       --nav-h: 72px;
       --max-w: 1180px;
       --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Interactive Gold Highlight Coordinates */
+      --spot-x: 50%;
+      --spot-y: 45%;
+      --sheen-angle: 118deg;
     }
 
     html[data-lang="kr"] {
@@ -136,7 +152,7 @@
       padding-inline: clamp(20px, 5vw, 48px);
     }
 
-    /* Typography Helpers */
+    /* Section Typography */
     .eyebrow {
       font-family: var(--font-ui);
       font-size: 11px;
@@ -147,7 +163,7 @@
       display: inline-flex;
       align-items: center;
       gap: 14px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
     .eyebrow::before {
       content: "";
@@ -160,132 +176,55 @@
     .section-heading {
       font-family: var(--font-heading);
       font-weight: 400;
-      font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+      font-size: clamp(1.75rem, 3.3vw, 2.7rem);
       line-height: 1.38;
       letter-spacing: -0.01em;
       color: var(--gold-primary);
     }
 
     .section-lead {
-      font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+      font-size: clamp(0.95rem, 1.12vw, 1.05rem);
       line-height: 1.85;
       color: var(--text-secondary);
-      max-width: 660px;
-      margin-top: 20px;
+      max-width: 680px;
+      margin-top: 18px;
     }
 
     .section-band {
-      padding-block: clamp(88px, 12vw, 148px);
+      padding-block: clamp(84px, 11vw, 144px);
       border-top: 1px solid var(--border-gold);
       position: relative;
     }
 
-    /* Reveal Animation */
+    /* Scroll Reveal (Defaults to visible if JS is disabled) */
     .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.9s var(--ease-calm), transform 0.9s var(--ease-calm);
+      opacity: 1;
+      transform: none;
     }
-    .reveal.is-visible {
+    .js-enabled .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.85s var(--ease-calm), transform 0.85s var(--ease-calm);
+    }
+    .js-enabled .reveal.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .reveal {
+      .js-enabled .reveal {
         opacity: 1;
         transform: none;
         transition: none;
       }
-      .scroll-line-inner {
+      .scroll-line-inner,
+      .gold-shimmer-text {
         animation: none !important;
       }
     }
 
     /* =====================================================================
-       Exact Brand Emblem & Stacked Wordmark Lockup
-       ===================================================================== */
-    .hero-lockup {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      user-select: none;
-    }
-
-    .hero-emblem {
-      width: clamp(118px, 16vw, 168px);
-      height: auto;
-      color: var(--gold-primary);
-      display: block;
-      margin-bottom: clamp(14px, 2.2vw, 22px);
-    }
-
-    .lockup-line-1 {
-      font-family: var(--font-display);
-      font-weight: 500;
-      font-size: clamp(1.95rem, 3.9vw, 3.1rem);
-      letter-spacing: 0.11em;
-      padding-left: 0.11em;
-      line-height: 1.06;
-      color: var(--gold-primary);
-      white-space: nowrap;
-    }
-
-    .lockup-line-2 {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: clamp(1.42rem, 2.86vw, 2.26rem);
-      letter-spacing: 0.08em;
-      padding-left: 0.08em;
-      line-height: 1.1;
-      margin-top: 0.16em;
-      color: var(--gold-primary);
-      white-space: nowrap;
-    }
-
-    .lockup-line-3 {
-      font-family: var(--font-ui);
-      font-weight: 400;
-      font-size: clamp(0.74rem, 1.48vw, 1.18rem);
-      letter-spacing: 0.42em;
-      padding-left: 0.42em;
-      line-height: 1;
-      margin-top: 0.72em;
-      text-transform: uppercase;
-      color: var(--gold-primary);
-      white-space: nowrap;
-    }
-
-    /* Compact Header Lockup */
-    .nav-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      color: var(--gold-primary);
-      flex-shrink: 0;
-      min-height: 44px;
-      transition: opacity 0.25s ease;
-    }
-    .nav-brand:hover {
-      opacity: 0.85;
-    }
-    .nav-brand svg {
-      width: 34px;
-      height: auto;
-      display: block;
-    }
-    .nav-brand-name {
-      font-family: var(--font-display);
-      font-weight: 500;
-      font-size: 16px;
-      letter-spacing: 0.11em;
-      color: var(--gold-primary);
-      white-space: nowrap;
-    }
-
-    /* =====================================================================
-       Fixed Minimal Navigation Header
+       Fixed Minimal Translucent Header
        ===================================================================== */
     .site-header {
       position: fixed;
@@ -312,16 +251,46 @@
       gap: 16px;
     }
 
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-primary);
+      flex-shrink: 0;
+      min-height: 44px;
+      transition: opacity 0.25s ease;
+    }
+    .nav-brand:hover {
+      opacity: 0.88;
+    }
+    .nav-brand svg {
+      width: 34px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 0 8px rgba(234, 215, 170, 0.28));
+    }
+    .nav-brand-name {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 15.5px;
+      letter-spacing: 0.12em;
+      background: linear-gradient(120deg, var(--gold-secondary) 0%, var(--gold-bright) 50%, var(--gold-primary) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      white-space: nowrap;
+    }
+
     .nav-links {
       display: flex;
       align-items: center;
-      gap: clamp(18px, 2.5vw, 32px);
+      gap: clamp(18px, 2.6vw, 34px);
     }
     .nav-link {
       font-family: var(--font-ui);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 400;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--text-secondary);
       padding: 10px 0;
@@ -355,11 +324,11 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       flex-shrink: 0;
     }
 
-    /* Language Switcher */
+    /* Minimalist 4-Language Switcher */
     .lang-switcher {
       display: inline-flex;
       align-items: center;
@@ -403,27 +372,6 @@
       user-select: none;
     }
 
-    .nav-cta {
-      min-height: 40px;
-      padding: 0 18px;
-      font-family: var(--font-ui);
-      font-size: 11.5px;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      border-radius: 2px;
-      color: var(--gold-primary);
-      border: 1px solid var(--border-gold-strong);
-      background-color: rgba(13, 13, 12, 0.35);
-      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-      white-space: nowrap;
-    }
-    .nav-cta:hover {
-      background-color: var(--gold-primary);
-      color: var(--bg-primary);
-      border-color: var(--gold-primary);
-    }
-
     /* Mobile Hamburger */
     .mobile-controls {
       display: none;
@@ -454,7 +402,6 @@
       transform: translateY(-3.75px) rotate(-45deg);
     }
 
-    /* Mobile Drawer */
     .mobile-drawer {
       position: fixed;
       inset: 0;
@@ -467,7 +414,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 18px;
+      gap: 16px;
       padding: 32px 24px env(safe-area-inset-bottom, 24px);
       opacity: 0;
       pointer-events: none;
@@ -479,12 +426,13 @@
       pointer-events: auto;
       transform: translateY(0);
     }
-    .mobile-drawer a {
+    .mobile-drawer a,
+    .mobile-drawer .drawer-cta {
       font-family: var(--font-heading);
       font-size: 20px;
       letter-spacing: 0.06em;
       color: var(--text-primary);
-      padding: 8px 20px;
+      padding: 10px 20px;
       min-height: 44px;
       display: inline-flex;
       align-items: center;
@@ -502,22 +450,22 @@
       min-height: 48px;
       padding: 0 32px;
       font-family: var(--font-ui);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       border-radius: 2px;
-      transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease;
+      transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
       white-space: nowrap;
     }
     .btn-primary {
-      background-color: var(--gold-primary);
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-bright) 50%, var(--gold-secondary) 100%);
       color: var(--bg-primary);
       border: 1px solid var(--gold-primary);
     }
     .btn-primary:hover {
-      background-color: #F4E6C4;
-      border-color: #F4E6C4;
+      box-shadow: 0 0 26px rgba(234, 215, 170, 0.28);
+      filter: brightness(1.04);
     }
     .btn-outline {
       background-color: transparent;
@@ -526,11 +474,11 @@
     }
     .btn-outline:hover {
       background-color: rgba(234, 215, 170, 0.1);
-      border-color: var(--gold-primary);
+      border-color: var(--gold-bright);
     }
 
     /* =====================================================================
-       SECTION 0: HERO (Pure Mood, Tone & Manner — Zero Corporate Clutter)
+       HERO SECTION — Interactive Luminous Gold Logo & Night Ocean Horizon
        ===================================================================== */
     .hero {
       position: relative;
@@ -539,9 +487,11 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: calc(var(--nav-h) + 24px) clamp(20px, 5vw, 48px) 92px;
+      padding: calc(var(--nav-h) + 20px) clamp(20px, 5vw, 48px) 92px;
       overflow: hidden;
       background-color: var(--bg-primary);
+      perspective: 1100px;
+      touch-action: pan-y;
     }
 
     #oceanCanvas {
@@ -553,16 +503,19 @@
       display: block;
     }
 
-    /* [수정 가능] 같은 폴더에 hero-ocean.jpg 를 넣으면 자동으로 배경에 어우러집니다. */
-    .hero-photo {
+    /* Interactive radial champagne-gold spotlight tracking pointer / touch */
+    .hero-spotlight {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.34;
       z-index: 1;
       pointer-events: none;
+      background: radial-gradient(
+        circle 380px at var(--spot-x) var(--spot-y),
+        rgba(255, 244, 212, 0.13) 0%,
+        rgba(234, 215, 170, 0.05) 36%,
+        rgba(13, 13, 12, 0) 72%
+      );
+      transition: opacity 0.4s ease;
     }
 
     .hero-scrim {
@@ -571,11 +524,11 @@
       z-index: 2;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 68% 55% at 50% 45%, rgba(13, 13, 12, 0.68) 0%, rgba(13, 13, 12, 0.25) 60%, rgba(13, 13, 12, 0.72) 100%),
-        linear-gradient(180deg, rgba(13, 13, 12, 0.52) 0%, rgba(13, 13, 12, 0.18) 45%, rgba(13, 13, 12, 0.96) 100%);
+        radial-gradient(ellipse 68% 54% at 50% 45%, rgba(13, 13, 12, 0.56) 0%, rgba(13, 13, 12, 0.22) 60%, rgba(13, 13, 12, 0.72) 100%),
+        linear-gradient(180deg, rgba(13, 13, 12, 0.48) 0%, rgba(13, 13, 12, 0.12) 45%, rgba(13, 13, 12, 0.96) 100%);
     }
 
-    .hero-content {
+    .hero-stage {
       position: relative;
       z-index: 3;
       width: 100%;
@@ -584,32 +537,125 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      user-select: none;
+      position: relative;
+    }
+
+    .hero-emblem-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: clamp(14px, 2.2vw, 22px);
+      transform: translateZ(26px);
+    }
+
+    .hero-emblem-aura {
+      position: absolute;
+      width: 165%;
+      height: 165%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 244, 212, 0.18) 0%, rgba(234, 215, 170, 0.05) 45%, rgba(13, 13, 12, 0) 72%);
+      filter: blur(18px);
+      pointer-events: none;
+    }
+
+    .hero-emblem {
+      width: clamp(122px, 16vw, 174px);
+      height: auto;
+      display: block;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 0 18px rgba(234, 215, 170, 0.25));
+    }
+
+    /* Metallic Gold Shimmer Wordmark */
+    .gold-shimmer-text {
+      background-image: linear-gradient(
+        var(--sheen-angle),
+        #B99C62 0%,
+        #C9B07A 18%,
+        #EAD7AA 38%,
+        #FFF6DC 50%,
+        #EAD7AA 62%,
+        #C9B07A 82%,
+        #B99C62 100%
+      );
+      background-size: 240% 240%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldSweep 7.5s ease-in-out infinite;
+      filter: drop-shadow(0 2px 14px rgba(234, 215, 170, 0.14));
+    }
+
+    @keyframes goldSweep {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .lockup-line-1 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(1.95rem, 4vw, 3.2rem);
+      letter-spacing: 0.12em;
+      padding-left: 0.12em;
+      line-height: 1.06;
+      white-space: nowrap;
+      transform: translateZ(18px);
+    }
+
+    .lockup-line-2 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(1.42rem, 2.9vw, 2.3rem);
+      letter-spacing: 0.085em;
+      padding-left: 0.085em;
+      line-height: 1.12;
+      margin-top: 0.16em;
+      white-space: nowrap;
+      transform: translateZ(14px);
+    }
+
+    .lockup-line-3 {
+      font-family: var(--font-ui);
+      font-weight: 400;
+      font-size: clamp(0.74rem, 1.48vw, 1.16rem);
+      letter-spacing: 0.44em;
+      padding-left: 0.44em;
+      line-height: 1;
+      margin-top: 0.78em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transform: translateZ(10px);
     }
 
     .hero-divider {
-      width: 56px;
+      width: 64px;
       height: 1px;
       margin: clamp(26px, 3.8vw, 38px) auto;
-      background: linear-gradient(90deg, rgba(234, 215, 170, 0) 0%, rgba(234, 215, 170, 0.7) 50%, rgba(234, 215, 170, 0) 100%);
+      background: linear-gradient(90deg, rgba(234, 215, 170, 0) 0%, rgba(255, 244, 212, 0.85) 50%, rgba(234, 215, 170, 0) 100%);
     }
 
     .hero-tagline-en {
       font-family: var(--font-display);
       font-weight: 400;
-      font-size: clamp(0.95rem, 1.55vw, 1.25rem);
-      letter-spacing: 0.16em;
+      font-size: clamp(0.92rem, 1.48vw, 1.2rem);
+      letter-spacing: 0.18em;
       color: var(--gold-primary);
       line-height: 1.5;
-    }
-
-    .hero-tagline-sub {
-      margin-top: 12px;
-      font-family: var(--font-heading);
-      font-weight: 300;
-      font-size: clamp(0.92rem, 1.35vw, 1.12rem);
-      letter-spacing: 0.14em;
-      color: var(--text-primary);
-      opacity: 0.9;
+      text-shadow: 0 0 18px rgba(234, 215, 170, 0.18);
     }
 
     .scroll-cue {
@@ -643,7 +689,7 @@
     .scroll-line-inner {
       width: 100%;
       height: 100%;
-      background-color: var(--gold-primary);
+      background-color: var(--gold-bright);
       animation: scrollPulse 3s ease-in-out infinite;
     }
     @keyframes scrollPulse {
@@ -654,74 +700,44 @@
     }
 
     /* =====================================================================
-       SECTION 1: ESSENCE (Quiet Literary Bridge)
-       ===================================================================== */
-    .essence-band {
-      padding-block: clamp(96px, 14vw, 168px);
-      background-color: var(--bg-primary);
-      text-align: center;
-    }
-    .essence-inner {
-      max-width: 720px;
-      margin-inline: auto;
-    }
-    .essence-heading {
-      font-family: var(--font-heading);
-      font-weight: 400;
-      font-size: clamp(1.55rem, 3vw, 2.35rem);
-      color: var(--gold-primary);
-      letter-spacing: 0.02em;
-      margin-bottom: 24px;
-      line-height: 1.4;
-    }
-    .essence-body {
-      font-size: clamp(0.98rem, 1.3vw, 1.12rem);
-      line-height: 2;
-      color: var(--text-primary);
-      opacity: 0.92;
-      font-weight: 300;
-    }
-
-    /* =====================================================================
-       SECTION 2: OVERVIEW (Clear Holding Company Identity + Diagram)
+       01. OVERVIEW — Pillars & Holding Architecture Diagram
        ===================================================================== */
     .pillars-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: clamp(24px, 3vw, 40px);
-      margin-top: 56px;
+      margin-top: 52px;
     }
     .pillar-col {
       border-top: 1px solid var(--border-gold-strong);
-      padding-top: 26px;
+      padding-top: 24px;
     }
     .pillar-num {
       font-family: var(--font-display);
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       color: var(--gold-primary);
       line-height: 1;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .pillar-title {
       font-family: var(--font-ui);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 500;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--gold-secondary);
       margin-bottom: 10px;
     }
     .pillar-desc {
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       line-height: 1.8;
       color: var(--text-primary);
     }
 
-    /* Minimal Architectural Holding Structure Diagram */
     .diagram-wrap {
-      margin-top: clamp(56px, 7vw, 88px);
-      padding: clamp(32px, 5vw, 56px) clamp(20px, 4vw, 44px);
-      background-color: var(--bg-surface);
+      margin-top: clamp(56px, 7vw, 84px);
+      padding: clamp(32px, 5vw, 52px) clamp(20px, 4vw, 44px);
+      background-color: var(--bg-primary);
       border: 1px solid var(--border-gold);
       border-radius: 2px;
     }
@@ -732,55 +748,38 @@
       text-transform: uppercase;
       color: var(--gold-secondary);
       text-align: center;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
     }
-    .diagram-islands {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      position: relative;
-    }
-    .diag-node {
-      border: 1px solid var(--border-gold);
-      background-color: var(--bg-primary);
-      padding: 18px 14px;
+    .diag-core {
+      max-width: 540px;
+      margin-inline: auto;
+      border: 1px solid var(--border-gold-strong);
+      background-color: var(--bg-elevated);
+      padding: 20px 24px;
       text-align: center;
-      position: relative;
     }
-    .diag-node-en {
+    .diag-core-title {
       font-family: var(--font-display);
-      font-size: 0.9rem;
+      font-size: 0.98rem;
+      letter-spacing: 0.12em;
       color: var(--gold-primary);
-      letter-spacing: 0.06em;
     }
-    .diag-node-sub {
-      font-size: 12px;
+    .diag-core-sub {
+      font-size: 12.5px;
       color: var(--text-secondary);
-      margin-top: 4px;
+      margin-top: 6px;
     }
-    .diag-stems {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      height: 36px;
-    }
-    .diag-stem {
-      position: relative;
-    }
-    .diag-stem::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: 0;
-      bottom: 0;
+    .diag-core-stem {
       width: 1px;
+      height: 24px;
       background-color: var(--border-gold-strong);
+      margin-inline: auto;
     }
     .diag-horizon {
       display: flex;
       align-items: center;
       gap: 14px;
-      margin-block: 4px;
+      margin-block: 2px;
     }
     .diag-horizon-line {
       flex: 1;
@@ -795,56 +794,62 @@
       color: var(--gold-secondary);
       white-space: nowrap;
     }
-    .diag-core-stem {
+    .diag-stems {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      height: 30px;
+    }
+    .diag-stem {
+      position: relative;
+    }
+    .diag-stem::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
       width: 1px;
-      height: 24px;
       background-color: var(--border-gold-strong);
-      margin-inline: auto;
     }
-    .diag-core {
-      max-width: 560px;
-      margin-inline: auto;
-      border: 1px solid var(--border-gold-strong);
-      background-color: var(--bg-elevated);
-      padding: 20px 24px;
+    .diagram-entities {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .diag-node {
+      border: 1px solid var(--border-gold);
+      background-color: var(--bg-surface);
+      padding: 18px 14px;
       text-align: center;
     }
-    .diag-core-title {
+    .diag-node-en {
       font-family: var(--font-display);
-      font-size: 1rem;
-      letter-spacing: 0.12em;
+      font-size: 0.9rem;
       color: var(--gold-primary);
+      letter-spacing: 0.06em;
     }
-    .diag-core-sub {
-      font-size: 12.5px;
+    .diag-node-sub {
+      font-size: 12px;
       color: var(--text-secondary);
-      margin-top: 6px;
-    }
-    .diag-steward {
-      max-width: 380px;
-      margin-inline: auto;
-      border: 1px dashed var(--border-gold);
-      padding: 12px 18px;
-      text-align: center;
-      font-family: var(--font-ui);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      color: var(--gold-secondary);
+      margin-top: 5px;
     }
 
     /* =====================================================================
-       SECTION 3: PORTFOLIO (The Archipelago 2x2 Grid + ESG Strip)
+       02. OUR BUSINESS — 2x2 Minimalist Entity Grid with Cursor Gold Sheen
        ===================================================================== */
-    .portfolio-grid {
+    .business-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 18px;
-      margin-top: 52px;
+      margin-top: 48px;
     }
-    .island-card {
+    .biz-card {
+      position: relative;
+      overflow: hidden;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-gold);
-      padding: clamp(28px, 3.5vw, 38px);
+      padding: clamp(28px, 3.6vw, 42px);
       border-radius: 2px;
       text-align: left;
       width: 100%;
@@ -852,22 +857,40 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 28px;
-      transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.35s var(--ease-calm);
+      transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.35s var(--ease-calm), box-shadow 0.35s ease;
     }
-    .island-card:hover {
+    .biz-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        260px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 244, 212, 0.1),
+        rgba(234, 215, 170, 0.02) 45%,
+        transparent 75%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .biz-card:hover {
       background-color: var(--bg-elevated);
       border-color: var(--border-gold-strong);
       transform: translateY(-3px);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45), 0 0 24px rgba(234, 215, 170, 0.07);
     }
-    .island-top {
+    .biz-card:hover::before {
+      opacity: 1;
+    }
+    .biz-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
-    .island-num {
+    .biz-num {
       font-family: var(--font-display);
-      font-size: 1.05rem;
+      font-size: 1rem;
       color: var(--gold-secondary);
       letter-spacing: 0.08em;
     }
@@ -886,31 +909,42 @@
       border-radius: 2px;
       white-space: nowrap;
     }
-    .island-en {
+    .biz-wordmark {
       font-family: var(--font-display);
-      font-size: clamp(1.15rem, 1.8vw, 1.38rem);
+      font-size: clamp(1.35rem, 2.2vw, 1.8rem);
       font-weight: 500;
       color: var(--gold-primary);
-      letter-spacing: 0.04em;
-      margin-top: 22px;
+      letter-spacing: 0.08em;
+      margin-top: 24px;
+      line-height: 1.2;
     }
-    .island-local {
+    .biz-wordmark-sub {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 10.5px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-secondary);
+      margin-top: 6px;
+    }
+    .biz-category {
       font-size: 1.02rem;
       font-weight: 400;
       color: var(--text-primary);
-      margin-top: 6px;
+      margin-top: 14px;
     }
-    .island-desc {
+    .biz-desc {
       font-size: 0.92rem;
       color: var(--text-secondary);
       line-height: 1.75;
-      margin-top: 12px;
+      margin-top: 8px;
     }
-    .island-foot {
+    .biz-foot {
       font-family: var(--font-ui);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 500;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--gold-secondary);
       display: inline-flex;
@@ -918,211 +952,121 @@
       gap: 8px;
       transition: color 0.25s ease;
     }
-    .island-card:hover .island-foot {
-      color: var(--gold-primary);
-    }
-
-    .stewardship-strip {
-      margin-top: 18px;
-      width: 100%;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-gold);
-      padding: 26px clamp(28px, 3.5vw, 38px);
-      border-radius: 2px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      text-align: left;
-      transition: background-color 0.3s ease, border-color 0.3s ease;
-    }
-    .stewardship-strip:hover {
-      background-color: var(--bg-elevated);
-      border-color: var(--border-gold-strong);
+    .biz-card:hover .biz-foot {
+      color: var(--gold-bright);
     }
 
     /* =====================================================================
-       SECTION 4: PRINCIPLES (4 Horizontal Hairline Rows)
+       03. OUR APPROACH — 2x2 Hairline Principles Grid
        ===================================================================== */
-    .principles-list {
-      margin-top: 52px;
-      border-top: 1px solid var(--border-gold);
-    }
-    .principle-row {
+    .approach-grid {
       display: grid;
-      grid-template-columns: 72px 240px 200px 1fr;
-      align-items: baseline;
-      gap: 24px;
-      padding: 32px 0;
-      border-bottom: 1px solid var(--border-gold);
-      transition: background-color 0.25s ease;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+      margin-top: 48px;
+      border-top: 1px solid var(--border-gold);
+      border-left: 1px solid var(--border-gold);
     }
-    .pr-num {
+    .approach-item {
+      padding: clamp(28px, 4vw, 44px);
+      border-right: 1px solid var(--border-gold);
+      border-bottom: 1px solid var(--border-gold);
+      background-color: var(--bg-surface);
+    }
+    .ap-num {
       font-family: var(--font-display);
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       color: var(--gold-primary);
       line-height: 1;
+      margin-bottom: 18px;
     }
-    .pr-name {
+    .ap-name {
       font-family: var(--font-heading);
-      font-size: 1.18rem;
-      color: var(--text-primary);
+      font-size: 1.2rem;
       font-weight: 400;
+      color: var(--text-primary);
     }
-    .pr-sub {
+    .ap-sub {
       display: block;
       font-family: var(--font-ui);
-      font-size: 11px;
-      letter-spacing: 0.16em;
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--gold-secondary);
       margin-top: 4px;
     }
-    .pr-concept {
-      font-size: 0.9rem;
-      color: var(--gold-primary);
-      opacity: 0.9;
-    }
-    .pr-rule {
-      font-size: 0.95rem;
+    .ap-rule {
+      font-size: 0.94rem;
       color: var(--text-secondary);
-      line-height: 1.78;
+      line-height: 1.8;
+      margin-top: 16px;
     }
 
     /* =====================================================================
-       SECTION 5: MILESTONES (4-Phase Responsive Timeline)
-       ===================================================================== */
-    .timeline {
-      margin-top: 56px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 28px;
-      position: relative;
-    }
-    .timeline::before {
-      content: "";
-      position: absolute;
-      top: 9px;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background-color: var(--border-gold);
-    }
-    .milestone {
-      position: relative;
-      padding-top: 40px;
-    }
-    .milestone-dot {
-      position: absolute;
-      top: 4px;
-      left: 0;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background-color: var(--bg-primary);
-      border: 1.5px solid var(--gold-secondary);
-    }
-    .milestone.active .milestone-dot {
-      background-color: var(--gold-primary);
-      border-color: var(--gold-primary);
-    }
-    .ms-phase {
-      font-family: var(--font-ui);
-      font-size: 10.5px;
-      font-weight: 500;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold-secondary);
-      margin-bottom: 10px;
-    }
-    .ms-date {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      color: var(--gold-primary);
-      margin-bottom: 10px;
-    }
-    .ms-title {
-      font-size: 0.98rem;
-      font-weight: 500;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-    }
-    .ms-desc {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      line-height: 1.68;
-    }
-
-    /* =====================================================================
-       SECTION 6: PRIVATE OFFICE CLOSING & FOOTER
+       04. INQUIRIES & FOOTER
        ===================================================================== */
     .closing-band {
       padding-block: clamp(92px, 13vw, 152px);
       text-align: center;
       border-top: 1px solid var(--border-gold);
       background:
-        radial-gradient(ellipse 56% 70% at 50% 50%, rgba(234, 215, 170, 0.05) 0%, rgba(13, 13, 12, 0) 70%),
-        var(--bg-surface);
+        radial-gradient(ellipse 56% 70% at 50% 50%, rgba(234, 215, 170, 0.06) 0%, rgba(13, 13, 12, 0) 70%),
+        var(--bg-primary);
     }
     .closing-heading {
       font-family: var(--font-heading);
       font-weight: 400;
       font-size: clamp(1.65rem, 3vw, 2.45rem);
       color: var(--gold-primary);
-      line-height: 1.42;
-      margin-bottom: 36px;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+    .closing-sub {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin: 0 auto 36px;
+      line-height: 1.8;
     }
 
     .site-footer {
-      background-color: var(--bg-primary);
       border-top: 1px solid var(--border-gold);
-      padding-block: 48px 36px;
+      padding-block: 44px 36px;
+      background-color: var(--bg-surface);
     }
     .footer-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 32px;
+      gap: 24px;
       flex-wrap: wrap;
-      padding-bottom: 32px;
+      padding-bottom: 28px;
       border-bottom: 1px solid rgba(234, 215, 170, 0.14);
     }
     .footer-meta {
-      margin-top: 12px;
+      margin-top: 10px;
+      font-family: var(--font-ui);
       font-size: 12.5px;
       color: var(--text-secondary);
-      line-height: 1.75;
+      letter-spacing: 0.06em;
     }
     .footer-right {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 12px;
+      gap: 10px;
     }
     .footer-email {
       font-family: var(--font-ui);
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--gold-primary);
       letter-spacing: 0.04em;
     }
     .footer-email:hover {
       text-decoration: underline;
     }
-    .footer-anchors {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-family: var(--font-ui);
-      font-size: 11.5px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-    }
-    .footer-anchors a:hover {
-      color: var(--gold-primary);
-    }
     .footer-bottom {
-      padding-top: 24px;
+      padding-top: 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -1135,7 +1079,7 @@
     }
 
     /* =====================================================================
-       Modals: Portfolio Detail & Prestigious Private Office / IR Desk
+       Modals: Entity Detail & Private Office / IR Desk
        ===================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -1178,7 +1122,6 @@
       border-color: var(--gold-primary);
     }
 
-    /* Portfolio Detail Modal */
     .detail-box {
       position: relative;
       width: 100%;
@@ -1208,11 +1151,11 @@
       margin-top: 6px;
     }
     .detail-rows {
-      margin-top: 28px;
+      margin-top: 26px;
       border-top: 1px solid var(--border-gold);
     }
     .detail-row {
-      padding: 18px 0;
+      padding: 16px 0;
       border-bottom: 1px solid rgba(234, 215, 170, 0.16);
     }
     .detail-k {
@@ -1229,7 +1172,7 @@
       line-height: 1.75;
     }
 
-    /* Executive Inquiry Modal */
+    /* Private Office & IR Desk Modal */
     .inquiry-box {
       position: relative;
       width: 100%;
@@ -1240,7 +1183,7 @@
       border: 1px solid var(--border-gold-strong);
       border-radius: 2px;
       display: grid;
-      grid-template-columns: 380px 1fr;
+      grid-template-columns: 370px 1fr;
       box-shadow: 0 40px 110px rgba(0, 0, 0, 0.82);
       transform: translateY(14px);
       transition: transform 0.32s var(--ease-calm);
@@ -1252,7 +1195,7 @@
     .inquiry-desk {
       background-color: var(--bg-primary);
       border-right: 1px solid var(--border-gold);
-      padding: clamp(28px, 4vw, 44px) clamp(24px, 3vw, 36px);
+      padding: clamp(28px, 4vw, 44px) clamp(24px, 3vw, 34px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -1269,7 +1212,7 @@
     }
     .desk-title {
       font-family: var(--font-heading);
-      font-size: 1.4rem;
+      font-size: 1.38rem;
       font-weight: 400;
       color: var(--gold-primary);
       line-height: 1.38;
@@ -1291,6 +1234,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+    }
+    .dir-row:last-child {
+      border-bottom: none;
     }
     .dir-label {
       font-family: var(--font-ui);
@@ -1338,7 +1284,7 @@
     .form-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 20px 22px;
+      gap: 18px 20px;
     }
     .form-field {
       display: flex;
@@ -1370,13 +1316,13 @@
       transition: border-color 0.25s ease;
     }
     .form-field textarea {
-      min-height: 110px;
+      min-height: 112px;
       resize: vertical;
       line-height: 1.65;
     }
     .form-field input::placeholder,
     .form-field textarea::placeholder {
-      color: rgba(181, 174, 158, 0.65);
+      color: rgba(181, 174, 158, 0.6);
     }
     .form-field input:focus,
     .form-field select:focus,
@@ -1390,7 +1336,7 @@
     }
 
     .consent-row {
-      margin-top: 20px;
+      margin-top: 18px;
       display: flex;
       align-items: flex-start;
       gap: 10px;
@@ -1412,7 +1358,7 @@
       min-height: 18px;
     }
 
-    /* Engraved Official Inquiry Receipt Card */
+    /* Engraved Receipt */
     .receipt-view {
       display: none;
     }
@@ -1438,7 +1384,7 @@
     }
     .receipt-title {
       font-family: var(--font-heading);
-      font-size: 1.4rem;
+      font-size: 1.38rem;
       color: var(--gold-primary);
       margin-bottom: 8px;
     }
@@ -1519,18 +1465,11 @@
     }
 
     /* =====================================================================
-       Responsive Breakpoints (375px – 1920px, Zero Horizontal Overflow)
+       Responsive Breakpoints (360px – 1920px, Zero Horizontal Overflow)
        ===================================================================== */
     @media (max-width: 1024px) {
-      .principle-row {
-        grid-template-columns: 56px 200px 1fr;
-        gap: 14px 20px;
-      }
-      .pr-rule {
-        grid-column: 2 / -1;
-      }
       .inquiry-box {
-        grid-template-columns: 320px 1fr;
+        grid-template-columns: 310px 1fr;
       }
     }
 
@@ -1549,37 +1488,16 @@
         grid-template-columns: 1fr;
         gap: 32px;
       }
-      .diagram-islands {
+      .diagram-entities {
         grid-template-columns: repeat(2, 1fr);
+        margin-top: 16px;
       }
       .diag-stems {
         display: none;
       }
-      .diagram-islands {
-        margin-bottom: 18px;
-      }
-      .portfolio-grid {
+      .business-grid,
+      .approach-grid {
         grid-template-columns: 1fr;
-      }
-      .stewardship-strip {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .timeline {
-        grid-template-columns: 1fr;
-        gap: 28px;
-      }
-      .timeline::before {
-        top: 6px;
-        bottom: 6px;
-        left: 5px;
-        right: auto;
-        width: 1px;
-        height: auto;
-      }
-      .milestone {
-        padding-top: 0;
-        padding-left: 32px;
       }
       .inquiry-box {
         grid-template-columns: 1fr;
@@ -1594,14 +1512,6 @@
     }
 
     @media (max-width: 600px) {
-      .principle-row {
-        grid-template-columns: 1fr;
-        gap: 8px;
-        padding: 24px 0;
-      }
-      .pr-rule {
-        grid-column: 1;
-      }
       .form-grid {
         grid-template-columns: 1fr;
       }
@@ -1616,13 +1526,33 @@
 </head>
 <body>
 
-  <!-- Exact Calligraphic L · Sail Crest · Twin Wave SVG Symbol -->
-  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <!-- Shared Luminous Gold SVG Definitions & Calligraphic L Emblem -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
     <defs>
+      <!-- Animated Metallic Gold Gradient for Hero Emblem -->
+      <linearGradient id="goldShimmerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#C9B07A" />
+        <stop offset="28%" stop-color="#EAD7AA" />
+        <stop offset="50%" stop-color="#FFF6DC">
+          <animate attributeName="offset" values="0.15;0.85;0.15" dur="6.5s" repeatCount="indefinite" />
+        </stop>
+        <stop offset="72%" stop-color="#EAD7AA" />
+        <stop offset="100%" stop-color="#B99C62" />
+      </linearGradient>
+
+      <!-- Subtle Luminous Gold Glow Filter -->
+      <filter id="goldGlow" x="-25%" y="-25%" width="150%" height="150%">
+        <feGaussianBlur stdDeviation="2.6" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+
+      <!-- Exact Calligraphic L · Sail Crest · Twin Wave Emblem -->
       <symbol id="locean-emblem" viewBox="0 0 200 130">
-        <!-- Vertical stylized serif 'L' rising into a curved sail crest at top-left -->
+        <!-- Vertical stylized serif 'L' rising into a curved sail crest -->
         <path
-          fill="currentColor"
           d="M89 88
              L89 21
              C83 14, 74 11, 63 14
@@ -1633,9 +1563,8 @@
              C163 78.6, 155 81, 143 82.5
              C124 85, 104 84, 89 80.5 Z"
         />
-        <!-- Delicate tapered hollow jib-sail contour on right side of stem -->
+        <!-- Tapered hollow jib-sail contour on right side of stem -->
         <path
-          fill="currentColor"
           d="M89 21
              C108 31, 118 53, 119 81.5
              L112 81
@@ -1643,7 +1572,6 @@
         />
         <!-- Primary sweeping S-curved ocean wave stroke -->
         <path
-          fill="currentColor"
           d="M18 98
              C41 77, 65 76, 86 88
              C108 100, 141 101, 176 85.5
@@ -1654,7 +1582,6 @@
         />
         <!-- Secondary parallel echo wave stroke beneath -->
         <path
-          fill="currentColor"
           d="M72 108
              C98 119, 128 118, 154 105
              C131 112.5, 102 112.5, 76 104.5 Z"
@@ -1667,16 +1594,17 @@
   <header class="site-header" id="siteHeader">
     <div class="container nav-inner">
       <a href="#hero" class="nav-brand" aria-label="L'OCEAN INTERNATIONAL HOLDINGS Home">
-        <svg viewBox="0 0 200 130" aria-hidden="true"><use href="#locean-emblem"></use></svg>
+        <svg viewBox="0 0 200 130" fill="url(#goldShimmerGrad)" aria-hidden="true">
+          <use href="#locean-emblem"></use>
+        </svg>
         <span class="nav-brand-name">L’OCEAN</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#essence" class="nav-link" data-i18n="nav_essence">Essence</a>
         <a href="#overview" class="nav-link" data-i18n="nav_overview">Overview</a>
-        <a href="#portfolio" class="nav-link" data-i18n="nav_portfolio">Portfolio</a>
-        <a href="#principles" class="nav-link" data-i18n="nav_principles">Principles</a>
-        <a href="#milestones" class="nav-link" data-i18n="nav_milestones">Milestones</a>
+        <a href="#business" class="nav-link" data-i18n="nav_business">Our Business</a>
+        <a href="#approach" class="nav-link" data-i18n="nav_approach">Our Approach</a>
+        <a href="#contact" class="nav-link" data-i18n="nav_inquiries">Inquiries</a>
       </nav>
 
       <div class="nav-right">
@@ -1689,7 +1617,6 @@
           <span class="lang-sep">|</span>
           <button type="button" class="lang-btn" data-lang="cn">CN</button>
         </div>
-        <button type="button" class="nav-cta open-inquiry" data-i18n="nav_inquiry">INQUIRY</button>
       </div>
 
       <div class="mobile-controls">
@@ -1716,116 +1643,101 @@
     </div>
   </header>
 
-  <!-- Mobile Drawer -->
+  <!-- Mobile Navigation Drawer -->
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-    <a href="#essence" class="mobile-link" data-i18n="nav_essence">Essence</a>
     <a href="#overview" class="mobile-link" data-i18n="nav_overview">Overview</a>
-    <a href="#portfolio" class="mobile-link" data-i18n="nav_portfolio">Portfolio</a>
-    <a href="#principles" class="mobile-link" data-i18n="nav_principles">Principles</a>
-    <a href="#milestones" class="mobile-link" data-i18n="nav_milestones">Milestones</a>
-    <button type="button" class="btn btn-outline open-inquiry" style="margin-top: 10px;" data-i18n="nav_inquiry">INQUIRY</button>
+    <a href="#business" class="mobile-link" data-i18n="nav_business">Our Business</a>
+    <a href="#approach" class="mobile-link" data-i18n="nav_approach">Our Approach</a>
+    <a href="#contact" class="mobile-link" data-i18n="nav_inquiries">Inquiries</a>
+    <button type="button" class="btn btn-outline open-inquiry" style="margin-top: 12px;" data-i18n="cl_cta">공식 문의 접수</button>
   </div>
 
   <main>
     <!-- =================================================================
-         SECTION 0 — HERO (Pure Atmosphere, Tone & Manner)
+         HERO SECTION — Interactive Luminous Gold Logo & Night Ocean Canvas
          ================================================================= -->
-    <section id="hero" class="hero" aria-label="L'OCEAN Hero">
+    <section id="hero" class="hero" aria-label="L'OCEAN INTERNATIONAL HOLDINGS">
       <canvas id="oceanCanvas" aria-hidden="true"></canvas>
-      <!-- [수정 가능] 같은 폴더에 hero-ocean.jpg 파일을 넣으면 캔버스 위에 자연스럽게 합성됩니다. -->
-      <img src="hero-ocean.jpg" alt="" class="hero-photo" onerror="this.style.display='none'" aria-hidden="true" />
+      <div class="hero-spotlight" aria-hidden="true"></div>
       <div class="hero-scrim" aria-hidden="true"></div>
 
-      <div class="hero-content">
+      <div class="hero-stage" id="heroStage">
         <div class="hero-lockup">
-          <svg class="hero-emblem" viewBox="0 0 200 130" aria-hidden="true">
-            <use href="#locean-emblem"></use>
-          </svg>
-          <div class="lockup-line-1">L’OCEAN</div>
-          <div class="lockup-line-2">INTERNATIONAL</div>
-          <div class="lockup-line-3">HOLDINGS</div>
+          <div class="hero-emblem-wrap">
+            <div class="hero-emblem-aura" aria-hidden="true"></div>
+            <svg
+              class="hero-emblem"
+              viewBox="0 0 200 130"
+              fill="url(#goldShimmerGrad)"
+              filter="url(#goldGlow)"
+              aria-hidden="true"
+            >
+              <use href="#locean-emblem"></use>
+            </svg>
+          </div>
+          <div class="lockup-line-1 gold-shimmer-text">L’OCEAN</div>
+          <div class="lockup-line-2 gold-shimmer-text">INTERNATIONAL</div>
+          <div class="lockup-line-3 gold-shimmer-text">HOLDINGS</div>
         </div>
 
         <div class="hero-divider" aria-hidden="true"></div>
-
         <p class="hero-tagline-en">Read the Current. Build the Order.</p>
-        <p class="hero-tagline-sub" data-i18n="hero_sub">흐름을 읽고, 고요한 질서를 세우다.</p>
       </div>
 
-      <a href="#essence" class="scroll-cue" aria-label="Scroll to Essence">
+      <a href="#overview" class="scroll-cue" aria-label="Scroll to Overview">
         <span>SCROLL</span>
         <div class="scroll-line"><div class="scroll-line-inner"></div></div>
       </a>
     </section>
 
     <!-- =================================================================
-         SECTION 1 — ESSENCE (01 / Quiet Bridge)
-         ================================================================= -->
-    <section id="essence" class="section-band essence-band">
-      <div class="container essence-inner reveal">
-        <span class="eyebrow" style="justify-content: center;" data-i18n="ess_eyebrow">01 · ESSENCE</span>
-        <h2 class="essence-heading" data-i18n="ess_heading">바다에서 배운, 오래가는 감각.</h2>
-        <p class="essence-body" data-i18n="ess_body">
-          바다는 멈추지 않지만, 오래 들여다보면 그 안에는 분명한 질서와 리듬이 있습니다.<br />
-          엘오션인터내셔널은 유행의 거품을 지나 조용히 다가오는 큰 흐름을 기다립니다.
-        </p>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         SECTION 2 — OVERVIEW (02 / Clear Holding Company Identity)
+         01. OVERVIEW — Operating Holding Company & Structure Diagram
          ================================================================= -->
     <section id="overview" class="section-band" style="background-color: var(--bg-surface);">
       <div class="container">
         <div class="reveal">
-          <span class="eyebrow" data-i18n="ov_eyebrow">02 · OVERVIEW</span>
+          <span class="eyebrow" data-i18n="ov_eyebrow">01 · OVERVIEW</span>
           <h2 class="section-heading" data-i18n="ov_heading">
-            다각화된 사업을 연결하고 성장시키는<br />브랜드 지주회사
+            다양한 사업을 직접 기획하고 운영하는 지주회사
           </h2>
           <p class="section-lead" data-i18n="ov_lead">
-            공간·콘텐츠·라이프스타일 등 각기 다른 산업의 가능성을 하나의 철학과 자본 아래 연결해, 흔들리지 않는 브랜드와 사업의 구조를 만듭니다.
+            엘오션인터내셔널 홀딩스는 서울과 하와이를 거점으로 실물 자산과 브랜드 중심의 사업을 직접 기획·소유·운영합니다. 원칙 있는 자본 배분과 장기적인 운영 책임을 바탕으로 각 사업의 지속 가능한 가치를 구축합니다.
           </p>
         </div>
 
         <div class="pillars-grid reveal">
           <article class="pillar-col">
             <div class="pillar-num">01</div>
-            <h3 class="pillar-title">Capital &amp; Discipline</h3>
-            <p class="pillar-desc" data-i18n="ov_p1">장기 자본 배분과 하방 리스크 방어</p>
+            <h3 class="pillar-title" data-i18n="ov_p1_t">Capital &amp; Structure</h3>
+            <p class="pillar-desc" data-i18n="ov_p1">보수적인 재무·법무 검증과 효율적인 자본 배분으로 사업의 안정적 구조를 설계합니다.</p>
           </article>
           <article class="pillar-col">
             <div class="pillar-num">02</div>
-            <h3 class="pillar-title">Brand Architecture</h3>
-            <p class="pillar-desc" data-i18n="ov_p2">일관된 미학과 서사로 사업의 결을 정립</p>
+            <h3 class="pillar-title" data-i18n="ov_p2_t">Direct Operations</h3>
+            <p class="pillar-desc" data-i18n="ov_p2">입지 분석과 사업 기획부터 개발·호텔·콘텐츠 운영까지 직접 주도합니다.</p>
           </article>
           <article class="pillar-col">
             <div class="pillar-num">03</div>
-            <h3 class="pillar-title">Connected Synergy</h3>
-            <p class="pillar-desc" data-i18n="ov_p3">독립된 브랜드 간 공간·IP·고객 생태계 연결</p>
+            <h3 class="pillar-title" data-i18n="ov_p3_t">Long-Term Value</h3>
+            <p class="pillar-desc" data-i18n="ov_p3">단기 매각이 아닌 장기 보유와 운영 고도화를 통해 자산과 브랜드 가치를 축적합니다.</p>
           </article>
         </div>
 
-        <!-- Minimal Architectural Holding Structure Diagram -->
+        <!-- Architectural Holding Structure Diagram -->
         <div class="diagram-wrap reveal" aria-label="Holding Structure Diagram">
-          <div class="diagram-caption" data-i18n="diag_caption">HOLDING ARCHITECTURE · ARCHIPELAGO MODEL</div>
+          <div class="diagram-caption" data-i18n="diag_caption">HOLDING ARCHITECTURE</div>
 
-          <div class="diagram-islands">
-            <div class="diag-node">
-              <div class="diag-node-en">Space</div>
-              <div class="diag-node-sub" data-i18n="diag_space">공간 · 부동산</div>
-            </div>
-            <div class="diag-node">
-              <div class="diag-node-en">Content</div>
-              <div class="diag-node-sub" data-i18n="diag_content">브랜딩 · IP</div>
-            </div>
-            <div class="diag-node">
-              <div class="diag-node-en">Lifestyle</div>
-              <div class="diag-node-sub" data-i18n="diag_lifestyle">뷰티 · 소비재</div>
-            </div>
-            <div class="diag-node">
-              <div class="diag-node-en">Leisure</div>
-              <div class="diag-node-sub" data-i18n="diag_leisure">해양 레저</div>
-            </div>
+          <div class="diag-core">
+            <div class="diag-core-title">L’OCEAN INTERNATIONAL HOLDINGS</div>
+            <div class="diag-core-sub" data-i18n="diag_core_sub">사업 기획 · 자본 배분 · 리스크 관리</div>
+          </div>
+
+          <div class="diag-core-stem" aria-hidden="true"></div>
+
+          <div class="diag-horizon" aria-hidden="true">
+            <div class="diag-horizon-line"></div>
+            <span class="diag-horizon-label" data-i18n="diag_horizon">OPERATING ENTITIES</span>
+            <div class="diag-horizon-line"></div>
           </div>
 
           <div class="diag-stems" aria-hidden="true">
@@ -1835,192 +1747,128 @@
             <div class="diag-stem"></div>
           </div>
 
-          <div class="diag-horizon" aria-hidden="true">
-            <div class="diag-horizon-line"></div>
-            <span class="diag-horizon-label" data-i18n="diag_horizon">THE HORIZON</span>
-            <div class="diag-horizon-line"></div>
-          </div>
-
-          <div class="diag-core-stem" aria-hidden="true"></div>
-
-          <div class="diag-core">
-            <div class="diag-core-title">HOLDING CORE</div>
-            <div class="diag-core-sub" data-i18n="diag_core_sub">자본 배분 · 리스크 검증 · 공통 브랜드 기준</div>
-          </div>
-
-          <div class="diag-core-stem" aria-hidden="true"></div>
-
-          <div class="diag-steward" data-i18n="diag_steward">
-            OCEAN STEWARDSHIP · 지속 가능한 순환
+          <div class="diagram-entities">
+            <div class="diag-node">
+              <div class="diag-node-en">MOTI</div>
+              <div class="diag-node-sub" data-i18n="diag_moti">서울 시행사업</div>
+            </div>
+            <div class="diag-node">
+              <div class="diag-node-en">YJ LLC</div>
+              <div class="diag-node-sub" data-i18n="diag_yj">하와이 시행사업</div>
+            </div>
+            <div class="diag-node">
+              <div class="diag-node-en">서울라인</div>
+              <div class="diag-node-sub" data-i18n="diag_seoulline">콘텐츠기획</div>
+            </div>
+            <div class="diag-node">
+              <div class="diag-node-en">General Hawaii LLC</div>
+              <div class="diag-node-sub" data-i18n="diag_gh">하와이 호텔사업</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =================================================================
-         SECTION 3 — PORTFOLIO (03 / The Archipelago)
+         02. OUR BUSINESS — 2x2 Minimalist Entity Cards
          ================================================================= -->
-    <section id="portfolio" class="section-band">
+    <section id="business" class="section-band">
       <div class="container">
         <div class="reveal">
-          <span class="eyebrow" data-i18n="pf_eyebrow">03 · PORTFOLIO</span>
-          <h2 class="section-heading" data-i18n="pf_heading">군도와 연맹</h2>
-          <p class="section-lead" data-i18n="pf_lead">
-            홀로 떠 보이는 사업들은 수면 아래 하나의 해저 지맥으로 이어져 있습니다.
+          <span class="eyebrow" data-i18n="biz_eyebrow">02 · OUR BUSINESS</span>
+          <h2 class="section-heading" data-i18n="biz_heading">주요 계열사 및 사업</h2>
+          <p class="section-lead" data-i18n="biz_lead">
+            서울과 하와이에서 실물 자산 개발, 호텔·호스피탈리티, 콘텐츠 기획 영역의 핵심 법인과 사업을 운영하고 있습니다.
           </p>
         </div>
 
-        <div class="portfolio-grid reveal" id="portfolioGrid"></div>
-
-        <button type="button" class="stewardship-strip reveal" data-island="stewardship">
-          <div>
-            <div class="island-en" style="margin-top: 0; font-size: 1.1rem;">Ocean Stewardship</div>
-            <p class="island-desc" style="margin-top: 4px;" data-i18n="pf_steward_sub">
-              해양 생태계 보호 · 지속 가능한 순환
-            </p>
-          </div>
-          <span class="badge" data-i18n="pf_steward_badge">Group Commitment</span>
-        </button>
+        <!-- [수정 가능] 추후 각 법인의 로고 이미지(SVG/PNG)가 준비되면 아래 JS businessData 의 logoImg 경로를 입력하세요. -->
+        <div class="business-grid reveal" id="businessGrid"></div>
       </div>
     </section>
 
     <!-- =================================================================
-         SECTION 4 — PRINCIPLES (04 / Decision Standards)
+         03. OUR APPROACH — 4 Crisp Business Principles
          ================================================================= -->
-    <section id="principles" class="section-band" style="background-color: var(--bg-surface);">
+    <section id="approach" class="section-band" style="background-color: var(--bg-surface);">
       <div class="container">
         <div class="reveal">
-          <span class="eyebrow" data-i18n="pr_eyebrow">04 · PRINCIPLES</span>
-          <h2 class="section-heading" data-i18n="pr_heading">사업의 기준</h2>
+          <span class="eyebrow" data-i18n="ap_eyebrow">03 · OUR APPROACH</span>
+          <h2 class="section-heading" data-i18n="ap_heading">우리가 일하는 방식</h2>
         </div>
 
-        <div class="principles-list reveal">
-          <div class="principle-row">
-            <div class="pr-num">01</div>
-            <div class="pr-name">
-              <span data-i18n="pr_1_title">분별</span>
-              <span class="pr-sub">Discernment</span>
-            </div>
-            <div class="pr-concept" data-i18n="pr_1_concept">라인업과 화이트 워터</div>
-            <p class="pr-rule" data-i18n="pr_1_rule">이미 과열된 유행의 거품을 지나, 조용히 시작되는 큰 흐름의 초입을 기다립니다.</p>
-          </div>
-
-          <div class="principle-row">
-            <div class="pr-num">02</div>
-            <div class="pr-name">
-              <span data-i18n="pr_2_title">질서</span>
-              <span class="pr-sub">Order</span>
-            </div>
-            <div class="pr-concept" data-i18n="pr_2_concept">배(Vessel)의 구조</div>
-            <p class="pr-rule" data-i18n="pr_2_rule">일회성 매출이 아닌 시스템·브랜드·자산으로 축적되는 지속 가능한 구조를 짓습니다.</p>
-          </div>
-
-          <div class="principle-row">
-            <div class="pr-num">03</div>
-            <div class="pr-name">
-              <span data-i18n="pr_3_title">신중</span>
-              <span class="pr-sub">Prudence</span>
-            </div>
-            <div class="pr-concept" data-i18n="pr_3_concept">리프(Reef) 점검</div>
-            <p class="pr-rule" data-i18n="pr_3_rule">겉이 화려한 기회일수록 수면 아래의 법적·재무적 위험을 먼저 확인하고 감당할 파도만 탑니다.</p>
-          </div>
-
-          <div class="principle-row">
-            <div class="pr-num">04</div>
-            <div class="pr-name">
-              <span data-i18n="pr_4_title">실행과 신뢰</span>
-              <span class="pr-sub">Action &amp; Trust</span>
-            </div>
-            <div class="pr-concept" data-i18n="pr_4_concept">패들링과 단 하나의 핵심</div>
-            <p class="pr-rule" data-i18n="pr_4_rule">과장하지 않는 언어와 본질에 집중한 빠른 실행으로 신뢰를 쌓습니다.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         SECTION 5 — MILESTONES (05 / Journey)
-         ================================================================= -->
-    <section id="milestones" class="section-band">
-      <div class="container">
-        <div class="reveal">
-          <span class="eyebrow" data-i18n="ms_eyebrow">05 · MILESTONES</span>
-          <h2 class="section-heading" data-i18n="ms_heading">항로의 기록</h2>
-        </div>
-
-        <!-- [수정 가능] 실제 설립일·연혁 일정이 확정되면 아래 [YYYY], [YYYY.MM] 값을 수정하세요. -->
-        <div class="timeline reveal">
-          <article class="milestone">
-            <span class="milestone-dot" aria-hidden="true"></span>
-            <div class="ms-phase">Phase 01 · Origin</div>
-            <div class="ms-date">[YYYY]</div>
-            <h3 class="ms-title" data-i18n="ms_1_title">철학과 안목의 축적</h3>
-            <p class="ms-desc" data-i18n="ms_1_desc">바다의 원리에 기반한 사업 기준과 시장 안목 정립</p>
+        <div class="approach-grid reveal">
+          <article class="approach-item">
+            <div class="ap-num">01</div>
+            <h3 class="ap-name">
+              <span data-i18n="ap_1_title">분별</span>
+              <span class="ap-sub">Discernment</span>
+            </h3>
+            <p class="ap-rule" data-i18n="ap_1_rule">단기적인 시장 과열이나 유행을 쫓지 않고, 구조적인 수요와 본질적 가치가 확인된 기회에만 진입합니다.</p>
           </article>
 
-          <article class="milestone active">
-            <span class="milestone-dot" aria-hidden="true"></span>
-            <div class="ms-phase">Phase 02 · Foundation</div>
-            <div class="ms-date">[YYYY.MM]</div>
-            <h3 class="ms-title" data-i18n="ms_2_title">엘오션인터내셔널 홀딩스 설립</h3>
-            <p class="ms-desc" data-i18n="ms_2_desc">지주회사 설립 및 공식 브랜드 아이덴티티(BI) 확정</p>
+          <article class="approach-item">
+            <div class="ap-num">02</div>
+            <h3 class="ap-name">
+              <span data-i18n="ap_2_title">질서</span>
+              <span class="ap-sub">Order</span>
+            </h3>
+            <p class="ap-rule" data-i18n="ap_2_rule">일회성 수익에 그치지 않고, 자산·운영 시스템·브랜드로 장기 축적되는 지속 가능한 사업 구조를 설계합니다.</p>
           </article>
 
-          <article class="milestone">
-            <span class="milestone-dot" aria-hidden="true"></span>
-            <div class="ms-phase">Phase 03 · First Islands</div>
-            <div class="ms-date">[YYYY–YYYY]</div>
-            <h3 class="ms-title" data-i18n="ms_3_title">핵심 사업군 출범 및 시너지 검증</h3>
-            <p class="ms-desc" data-i18n="ms_3_desc">공간·콘텐츠·라이프스타일 사업군 순차 출범 및 연결</p>
+          <article class="approach-item">
+            <div class="ap-num">03</div>
+            <h3 class="ap-name">
+              <span data-i18n="ap_3_title">신중</span>
+              <span class="ap-sub">Prudence</span>
+            </h3>
+            <p class="ap-rule" data-i18n="ap_3_rule">수익성보다 법적·재무적 리스크와 하방 안정성을 먼저 검증하고, 감당 가능한 범위 안에서 의사결정합니다.</p>
           </article>
 
-          <article class="milestone">
-            <span class="milestone-dot" aria-hidden="true"></span>
-            <div class="ms-phase">Phase 04 · The Archipelago</div>
-            <div class="ms-date" data-i18n="ms_4_date">[YYYY+]</div>
-            <h3 class="ms-title" data-i18n="ms_4_title">국내외 해역 확장과 순환 정착</h3>
-            <p class="ms-desc" data-i18n="ms_4_desc">글로벌 시장 확장과 해양 생태계 보호 활동 정착</p>
+          <article class="approach-item">
+            <div class="ap-num">04</div>
+            <h3 class="ap-name">
+              <span data-i18n="ap_4_title">실행과 신뢰</span>
+              <span class="ap-sub">Execution &amp; Trust</span>
+            </h3>
+            <p class="ap-rule" data-i18n="ap_4_rule">과장 없는 투명한 소통과 핵심 과제에 집중한 책임 있는 실행으로 파트너와의 장기적 신뢰를 쌓습니다.</p>
           </article>
         </div>
       </div>
     </section>
 
     <!-- =================================================================
-         SECTION 6 — PRIVATE OFFICE CLOSING
+         04. INQUIRIES — Formal Closing CTA
          ================================================================= -->
-    <section class="closing-band">
+    <section id="contact" class="closing-band">
       <div class="container reveal">
-        <span class="eyebrow" style="justify-content: center;">PRIVATE OFFICE &amp; IR</span>
-        <h2 class="closing-heading" data-i18n="cl_heading">수평선 너머의 대화를 기다립니다.</h2>
-        <button type="button" class="btn btn-primary open-inquiry" data-i18n="cl_cta">공식 문의 접수</button>
+        <span class="eyebrow" style="justify-content: center;">04 · INQUIRIES</span>
+        <h2 class="closing-heading" data-i18n="cl_heading">사업 제휴 및 공식 문의</h2>
+        <p class="closing-sub" data-i18n="cl_sub">
+          사업 파트너십, 개발 프로젝트 협업 및 공식 IR 관련 문의를 비공개로 접수합니다.
+        </p>
+        <button type="button" class="btn btn-outline open-inquiry" data-i18n="cl_cta">공식 문의 접수</button>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- Minimalist Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
         <div>
           <a href="#hero" class="nav-brand">
-            <svg viewBox="0 0 200 130" aria-hidden="true"><use href="#locean-emblem"></use></svg>
+            <svg viewBox="0 0 200 130" fill="url(#goldShimmerGrad)" aria-hidden="true">
+              <use href="#locean-emblem"></use>
+            </svg>
             <span class="nav-brand-name">L’OCEAN</span>
           </a>
-          <!-- [수정 가능] 실제 법인 주소 및 사업자등록번호로 변경하세요. -->
-          <div class="footer-meta" data-i18n="ft_meta">
-            엘오션인터내셔널 홀딩스 · Seoul, Republic of Korea · [상세 주소 입력]
-          </div>
+          <div class="footer-meta">Seoul · Honolulu</div>
         </div>
 
         <div class="footer-right">
-          <a href="mailto:contact@locean-holdings.example" class="footer-email">contact@locean-holdings.example</a>
-          <div class="footer-anchors">
-            <a href="#essence" data-i18n="nav_essence">Essence</a>
-            <a href="#overview" data-i18n="nav_overview">Overview</a>
-            <a href="#portfolio" data-i18n="nav_portfolio">Portfolio</a>
-            <a href="#principles" data-i18n="nav_principles">Principles</a>
-            <a href="#milestones" data-i18n="nav_milestones">Milestones</a>
-          </div>
+          <!-- [수정 가능] 실제 대표 이메일 주소로 변경하세요. -->
+          <a href="mailto:office@locean-holdings.example" class="footer-email">office@locean-holdings.example</a>
           <div class="lang-switcher" role="group" aria-label="Footer language switcher">
             <button type="button" class="lang-btn active" data-lang="kr">KR</button>
             <span class="lang-sep">|</span>
@@ -2040,7 +1888,7 @@
     </div>
   </footer>
 
-  <!-- Portfolio Detail Modal -->
+  <!-- Entity Detail Modal -->
   <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailEn">
     <div class="detail-box">
       <button type="button" class="modal-close" id="closeDetailBtn" aria-label="Close">
@@ -2049,32 +1897,32 @@
         </svg>
       </button>
 
-      <span class="badge" id="detailBadge">Core Foundation</span>
-      <h3 class="detail-en" id="detailEn">Space &amp; Real Estate</h3>
-      <div class="detail-local" id="detailLocal">공간 · 부동산 · 레지던스</div>
+      <span class="badge" id="detailBadge">SEOUL, KR</span>
+      <h3 class="detail-en" id="detailEn">MOTI</h3>
+      <div class="detail-local" id="detailLocal">서울 시행사업</div>
 
       <div class="detail-rows">
         <div class="detail-row">
-          <div class="detail-k" data-i18n="dt_role">Role</div>
+          <div class="detail-k" data-i18n="dt_focus">Business Scope</div>
+          <div class="detail-v" id="detailScope"></div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-k" data-i18n="dt_region">Location</div>
+          <div class="detail-v" id="detailLocation"></div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-k" data-i18n="dt_role">Role Within Holding Group</div>
           <div class="detail-v" id="detailRole"></div>
-        </div>
-        <div class="detail-row">
-          <div class="detail-k" data-i18n="dt_value">Value</div>
-          <div class="detail-v" id="detailValue"></div>
-        </div>
-        <div class="detail-row">
-          <div class="detail-k" data-i18n="dt_synergy">Synergy</div>
-          <div class="detail-v" id="detailSynergy"></div>
         </div>
       </div>
 
       <button type="button" class="btn btn-primary" id="detailInquiryBtn" style="width: 100%; margin-top: 28px;" data-i18n="dt_cta">
-        Inquire on This Domain
+        이 사업 관련 공식 문의
       </button>
     </div>
   </div>
 
-  <!-- Prestigious Private Office & IR Inquiry Modal -->
+  <!-- Private Office & IR Desk Modal -->
   <div class="modal-backdrop" id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="deskTitle">
     <div class="inquiry-box">
       <button type="button" class="modal-close" id="closeInquiryBtn" aria-label="Close">
@@ -2083,10 +1931,10 @@
         </svg>
       </button>
 
-      <!-- Left Column: Institutional Directory -->
+      <!-- Left Column: Official Desk Directory -->
       <aside class="inquiry-desk">
         <div>
-          <div class="desk-label">L’OCEAN PRIVATE OFFICE · IR DESK</div>
+          <div class="desk-label">PRIVATE OFFICE · IR DESK</div>
           <h3 class="desk-title" id="deskTitle" data-i18n="inq_title">공식 문의 창구</h3>
           <p class="desk-protocol" data-i18n="inq_protocol">
             모든 문의는 경영비서실을 통해 비공개로 접수·검토됩니다. 회신 기간은 영업일 기준 2~3일입니다.
@@ -2096,7 +1944,19 @@
           <div class="desk-directory">
             <div class="dir-row">
               <div>
-                <div class="dir-label">Investor Relations &amp; Capital</div>
+                <div class="dir-label">Private Office</div>
+                <div class="dir-email">office@locean-holdings.example</div>
+              </div>
+              <button type="button" class="copy-btn" data-copy="office@locean-holdings.example" aria-label="Copy office email">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <rect x="9" y="9" width="13" height="13" rx="1"></rect>
+                  <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="dir-row">
+              <div>
+                <div class="dir-label">Investor Relations</div>
                 <div class="dir-email">ir@locean-holdings.example</div>
               </div>
               <button type="button" class="copy-btn" data-copy="ir@locean-holdings.example" aria-label="Copy IR email">
@@ -2108,7 +1968,7 @@
             </div>
             <div class="dir-row">
               <div>
-                <div class="dir-label">Partnerships &amp; M&amp;A</div>
+                <div class="dir-label">Partnerships &amp; Development</div>
                 <div class="dir-email">partners@locean-holdings.example</div>
               </div>
               <button type="button" class="copy-btn" data-copy="partners@locean-holdings.example" aria-label="Copy partnerships email">
@@ -2118,68 +1978,43 @@
                 </svg>
               </button>
             </div>
-            <div class="dir-row">
-              <div>
-                <div class="dir-label">Brand &amp; Media Press</div>
-                <div class="dir-email">press@locean-holdings.example</div>
-              </div>
-              <button type="button" class="copy-btn" data-copy="press@locean-holdings.example" aria-label="Copy press email">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                  <rect x="9" y="9" width="13" height="13" rx="1"></rect>
-                  <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
-                </svg>
-              </button>
-            </div>
-            <div class="dir-row" style="border-bottom: none;">
-              <div>
-                <div class="dir-label">General Secretariat</div>
-                <div class="dir-email">contact@locean-holdings.example</div>
-              </div>
-              <button type="button" class="copy-btn" data-copy="contact@locean-holdings.example" aria-label="Copy general email">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                  <rect x="9" y="9" width="13" height="13" rx="1"></rect>
-                  <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
-                </svg>
-              </button>
-            </div>
           </div>
         </div>
 
-        <!-- [수정 가능] 실제 본사 주소로 변경하세요. -->
         <div class="desk-hq" data-i18n="inq_hq">
-          Seoul, Republic of Korea · [상세 주소 입력]<br />
+          Seoul · Honolulu<br />
           Confidential Executive Correspondence
         </div>
       </aside>
 
-      <!-- Right Column: Structured Official Form / Receipt Card -->
+      <!-- Right Column: Institutional Inquiry Form / Receipt -->
       <div class="inquiry-form-panel">
         <form id="inquiryForm" novalidate>
           <div class="form-grid">
             <div class="form-field full">
               <label for="inqCategory" data-i18n="inq_cat">문의 유형 *</label>
               <select id="inqCategory" required>
-                <option value="Capital &amp; IR" data-i18n="cat_ir">Capital &amp; IR (투자 · 자본)</option>
-                <option value="Strategic Partnership / M&amp;A" data-i18n="cat_partner">Strategic Partnership / M&amp;A (전략 제휴)</option>
-                <option value="Brand &amp; Media" data-i18n="cat_brand">Brand &amp; Media (브랜드 · 언론)</option>
-                <option value="General Executive Inquiry" data-i18n="cat_general">General Executive Inquiry (기타 공식)</option>
+                <option value="Partnership" data-i18n="cat_partner">Partnership (사업 제휴 · 파트너십)</option>
+                <option value="Development" data-i18n="cat_dev">Development (부동산 개발 · 시행)</option>
+                <option value="Hospitality" data-i18n="cat_hosp">Hospitality (호텔 · 호스피탈리티)</option>
+                <option value="Media & General" data-i18n="cat_general">Media &amp; General (미디어 · 기타 공식)</option>
               </select>
-            </div>
-            <div class="form-field">
-              <label for="inqName" data-i18n="inq_name">성함 및 직함 *</label>
-              <input id="inqName" type="text" required placeholder="홍길동 / 대표이사" />
             </div>
             <div class="form-field">
               <label for="inqOrg" data-i18n="inq_org">소속 기관 / 법인명 *</label>
               <input id="inqOrg" type="text" required placeholder="OO파트너스" />
+            </div>
+            <div class="form-field">
+              <label for="inqName" data-i18n="inq_name">성함 및 직함 *</label>
+              <input id="inqName" type="text" required placeholder="홍길동 / 대표이사" />
             </div>
             <div class="form-field full">
               <label for="inqEmail" data-i18n="inq_email">공식 이메일 *</label>
               <input id="inqEmail" type="email" required placeholder="name@institution.com" />
             </div>
             <div class="form-field full">
-              <label for="inqSummary" data-i18n="inq_summary">요약 제안 및 핵심 안건 *</label>
-              <textarea id="inqSummary" required placeholder="협업 목적, 규모, 희망 일정 등을 간략히 기재해 주세요."></textarea>
+              <label for="inqSummary" data-i18n="inq_summary">문의 내용 *</label>
+              <textarea id="inqSummary" required placeholder="협업 목적, 프로젝트 개요 및 희망 일정을 간략히 기재해 주세요."></textarea>
             </div>
           </div>
 
@@ -2195,7 +2030,7 @@
           </button>
         </form>
 
-        <!-- Engraved Official Inquiry Receipt Card -->
+        <!-- Engraved Official Receipt -->
         <div class="receipt-view" id="receiptView">
           <div class="receipt-frame">
             <div class="receipt-seal" aria-hidden="true">
@@ -2216,7 +2051,7 @@
                 <span class="receipt-v" id="rcTime"></span>
               </div>
               <div class="receipt-row">
-                <span class="receipt-k" data-i18n="rc_cat">Category</span>
+                <span class="receipt-k" data-i18n="rc_cat">Inquiry Type</span>
                 <span class="receipt-v" id="rcCat"></span>
               </div>
               <div class="receipt-row">
@@ -2226,13 +2061,13 @@
             </div>
 
             <div class="receipt-actions">
-              <a class="btn btn-primary" id="rcMailtoBtn" href="mailto:ir@locean-holdings.example" data-i18n="rc_mailto">이메일 앱으로 바로 발송</a>
+              <a class="btn btn-primary" id="rcMailtoBtn" href="mailto:office@locean-holdings.example" data-i18n="rc_mailto">이메일 앱으로 바로 발송</a>
               <button type="button" class="btn btn-outline" id="rcCopyBtn" data-i18n="rc_copy">접수 내역 복사</button>
               <button type="button" class="btn btn-outline" id="rcResetBtn" data-i18n="rc_reset">새 문의 작성</button>
             </div>
 
             <p class="receipt-note" data-i18n="rc_note">
-              현재 정적 HTML 모드에서는 입력 내용이 로컬에만 준비됩니다. 실제 전송은 위 [이메일 앱으로 바로 발송] 또는 [접수 내역 복사]를 이용해 주세요.
+              정적 페이지 환경에서는 입력 내용이 로컬에만 준비됩니다. 실제 전송은 위 [이메일 앱으로 바로 발송] 또는 [접수 내역 복사]를 이용해 주세요.
             </p>
           </div>
         </div>
@@ -2240,89 +2075,71 @@
     </div>
   </div>
 
-  <!-- Toast -->
+  <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite">COPIED</div>
 
   <script>
+    // Enable progressive scroll-reveal animations only when JS executes
+    document.documentElement.classList.add('js-enabled');
+
     // =========================================================================
     // 1. 4-Language Translations Dictionary (kr / en / jp / cn)
     // =========================================================================
     const translations = {
       kr: {
-        nav_essence: 'Essence',
         nav_overview: 'Overview',
-        nav_portfolio: 'Portfolio',
-        nav_principles: 'Principles',
-        nav_milestones: 'Milestones',
-        nav_inquiry: 'INQUIRY',
-        hero_sub: '흐름을 읽고, 고요한 질서를 세우다.',
-        ess_eyebrow: '01 · ESSENCE',
-        ess_heading: '바다에서 배운, 오래가는 감각.',
-        ess_body: '바다는 멈추지 않지만, 오래 들여다보면 그 안에는 분명한 질서와 리듬이 있습니다.<br />엘오션인터내셔널은 유행의 거품을 지나 조용히 다가오는 큰 흐름을 기다립니다.',
-        ov_eyebrow: '02 · OVERVIEW',
-        ov_heading: '다각화된 사업을 연결하고 성장시키는<br />브랜드 지주회사',
-        ov_lead: '공간·콘텐츠·라이프스타일 등 각기 다른 산업의 가능성을 하나의 철학과 자본 아래 연결해, 흔들리지 않는 브랜드와 사업의 구조를 만듭니다.',
-        ov_p1: '장기 자본 배분과 하방 리스크 방어',
-        ov_p2: '일관된 미학과 서사로 사업의 결을 정립',
-        ov_p3: '독립된 브랜드 간 공간·IP·고객 생태계 연결',
-        diag_caption: 'HOLDING ARCHITECTURE · ARCHIPELAGO MODEL',
-        diag_space: '공간 · 부동산',
-        diag_content: '브랜딩 · IP',
-        diag_lifestyle: '뷰티 · 소비재',
-        diag_leisure: '해양 레저',
-        diag_horizon: 'THE HORIZON',
-        diag_core_sub: '자본 배분 · 리스크 검증 · 공통 브랜드 기준',
-        diag_steward: 'OCEAN STEWARDSHIP · 지속 가능한 순환',
-        pf_eyebrow: '03 · PORTFOLIO',
-        pf_heading: '군도와 연맹',
-        pf_lead: '홀로 떠 보이는 사업들은 수면 아래 하나의 해저 지맥으로 이어져 있습니다.',
-        pf_more: 'View Details →',
-        pf_steward_sub: '해양 생태계 보호 · 지속 가능한 순환',
-        pf_steward_badge: 'Group Commitment',
-        pr_eyebrow: '04 · PRINCIPLES',
-        pr_heading: '사업의 기준',
-        pr_1_title: '분별',
-        pr_1_concept: '라인업과 화이트 워터',
-        pr_1_rule: '이미 과열된 유행의 거품을 지나, 조용히 시작되는 큰 흐름의 초입을 기다립니다.',
-        pr_2_title: '질서',
-        pr_2_concept: '배(Vessel)의 구조',
-        pr_2_rule: '일회성 매출이 아닌 시스템·브랜드·자산으로 축적되는 지속 가능한 구조를 짓습니다.',
-        pr_3_title: '신중',
-        pr_3_concept: '리프(Reef) 점검',
-        pr_3_rule: '겉이 화려한 기회일수록 수면 아래의 법적·재무적 위험을 먼저 확인하고 감당할 파도만 탑니다.',
-        pr_4_title: '실행과 신뢰',
-        pr_4_concept: '패들링과 단 하나의 핵심',
-        pr_4_rule: '과장하지 않는 언어와 본질에 집중한 빠른 실행으로 신뢰를 쌓습니다.',
-        ms_eyebrow: '05 · MILESTONES',
-        ms_heading: '항로의 기록',
-        ms_1_title: '철학과 안목의 축적',
-        ms_1_desc: '바다의 원리에 기반한 사업 기준과 시장 안목 정립',
-        ms_2_title: '엘오션인터내셔널 홀딩스 설립',
-        ms_2_desc: '지주회사 설립 및 공식 브랜드 아이덴티티(BI) 확정',
-        ms_3_title: '핵심 사업군 출범 및 시너지 검증',
-        ms_3_desc: '공간·콘텐츠·라이프스타일 사업군 순차 출범 및 연결',
-        ms_4_date: '[YYYY+]',
-        ms_4_title: '국내외 해역 확장과 순환 정착',
-        ms_4_desc: '글로벌 시장 확장과 해양 생태계 보호 활동 정착',
-        cl_heading: '수평선 너머의 대화를 기다립니다.',
+        nav_business: 'Our Business',
+        nav_approach: 'Our Approach',
+        nav_inquiries: 'Inquiries',
+        ov_eyebrow: '01 · OVERVIEW',
+        ov_heading: '다양한 사업을 직접 기획하고 운영하는 지주회사',
+        ov_lead: '엘오션인터내셔널 홀딩스는 서울과 하와이를 거점으로 실물 자산과 브랜드 중심의 사업을 직접 기획·소유·운영합니다. 원칙 있는 자본 배분과 장기적인 운영 책임을 바탕으로 각 사업의 지속 가능한 가치를 구축합니다.',
+        ov_p1_t: 'Capital & Structure',
+        ov_p1: '보수적인 재무·법무 검증과 효율적인 자본 배분으로 사업의 안정적 구조를 설계합니다.',
+        ov_p2_t: 'Direct Operations',
+        ov_p2: '입지 분석과 사업 기획부터 개발·호텔·콘텐츠 운영까지 직접 주도합니다.',
+        ov_p3_t: 'Long-Term Value',
+        ov_p3: '단기 매각이 아닌 장기 보유와 운영 고도화를 통해 자산과 브랜드 가치를 축적합니다.',
+        diag_caption: 'HOLDING ARCHITECTURE',
+        diag_core_sub: '사업 기획 · 자본 배분 · 리스크 관리',
+        diag_horizon: 'OPERATING ENTITIES',
+        diag_moti: '서울 시행사업',
+        diag_yj: '하와이 시행사업',
+        diag_seoulline: '콘텐츠기획',
+        diag_gh: '하와이 호텔사업',
+        biz_eyebrow: '02 · OUR BUSINESS',
+        biz_heading: '주요 계열사 및 사업',
+        biz_lead: '서울과 하와이에서 실물 자산 개발, 호텔·호스피탈리티, 콘텐츠 기획 영역의 핵심 법인과 사업을 운영하고 있습니다.',
+        biz_more: 'View Details →',
+        ap_eyebrow: '03 · OUR APPROACH',
+        ap_heading: '우리가 일하는 방식',
+        ap_1_title: '분별',
+        ap_1_rule: '단기적인 시장 과열이나 유행을 쫓지 않고, 구조적인 수요와 본질적 가치가 확인된 기회에만 진입합니다.',
+        ap_2_title: '질서',
+        ap_2_rule: '일회성 수익에 그치지 않고, 자산·운영 시스템·브랜드로 장기 축적되는 지속 가능한 사업 구조를 설계합니다.',
+        ap_3_title: '신중',
+        ap_3_rule: '수익성보다 법적·재무적 리스크와 하방 안정성을 먼저 검증하고, 감당 가능한 범위 안에서 의사결정합니다.',
+        ap_4_title: '실행과 신뢰',
+        ap_4_rule: '과장 없는 투명한 소통과 핵심 과제에 집중한 책임 있는 실행으로 파트너와의 장기적 신뢰를 쌓습니다.',
+        cl_heading: '사업 제휴 및 공식 문의',
+        cl_sub: '사업 파트너십, 개발 프로젝트 협업 및 공식 IR 관련 문의를 비공개로 접수합니다.',
         cl_cta: '공식 문의 접수',
-        ft_meta: '엘오션인터내셔널 홀딩스 · Seoul, Republic of Korea · [상세 주소 입력]',
-        dt_role: 'Role',
-        dt_value: 'Value',
-        dt_synergy: 'Synergy',
-        dt_cta: '이 분야 공식 문의',
+        dt_focus: 'Business Scope',
+        dt_region: 'Location',
+        dt_role: 'Role Within Holding Group',
+        dt_cta: '이 사업 관련 공식 문의',
         inq_title: '공식 문의 창구',
         inq_protocol: '모든 문의는 경영비서실을 통해 비공개로 접수·검토됩니다. 회신 기간은 영업일 기준 2~3일입니다.',
-        inq_hq: 'Seoul, Republic of Korea · [상세 주소 입력]<br />Confidential Executive Correspondence',
+        inq_hq: 'Seoul · Honolulu<br />Confidential Executive Correspondence',
         inq_cat: '문의 유형 *',
-        cat_ir: 'Capital & IR (투자 · 자본)',
-        cat_partner: 'Strategic Partnership / M&A (전략 제휴)',
-        cat_brand: 'Brand & Media (브랜드 · 언론)',
-        cat_general: 'General Executive Inquiry (기타 공식)',
-        inq_name: '성함 및 직함 *',
+        cat_partner: 'Partnership (사업 제휴 · 파트너십)',
+        cat_dev: 'Development (부동산 개발 · 시행)',
+        cat_hosp: 'Hospitality (호텔 · 호스피탈리티)',
+        cat_general: 'Media & General (미디어 · 기타 공식)',
         inq_org: '소속 기관 / 법인명 *',
+        inq_name: '성함 및 직함 *',
         inq_email: '공식 이메일 *',
-        inq_summary: '요약 제안 및 핵심 안건 *',
+        inq_summary: '문의 내용 *',
         inq_consent: '개인정보 처리 및 비공개 검토 원칙에 동의합니다.',
         inq_submit: '공식 문의 접수',
         err_required: '필수 항목(*)을 모두 입력하고 동의해 주세요.',
@@ -2331,89 +2148,67 @@
         rc_sub: '아래 접수 번호를 보관해 주시기 바랍니다.',
         rc_ref: 'Reference Code',
         rc_time: 'Timestamp',
-        rc_cat: 'Category',
+        rc_cat: 'Inquiry Type',
         rc_sender: 'Sender / Org',
         rc_mailto: '이메일 앱으로 바로 발송',
         rc_copy: '접수 내역 복사',
         rc_reset: '새 문의 작성',
-        rc_note: '현재 정적 HTML 모드에서는 입력 내용이 로컬에만 준비됩니다. 실제 전송은 위 [이메일 앱으로 바로 발송] 또는 [접수 내역 복사]를 이용해 주세요.',
-        toast_copied: 'COPIED',
+        rc_note: '정적 페이지 환경에서는 입력 내용이 로컬에만 준비됩니다. 실제 전송은 위 [이메일 앱으로 바로 발송] 또는 [접수 내역 복사]를 이용해 주세요.',
       },
       en: {
-        nav_essence: 'Essence',
         nav_overview: 'Overview',
-        nav_portfolio: 'Portfolio',
-        nav_principles: 'Principles',
-        nav_milestones: 'Milestones',
-        nav_inquiry: 'INQUIRY',
-        hero_sub: 'Quiet poise shaped by the rhythm of the sea.',
-        ess_eyebrow: '01 · ESSENCE',
-        ess_heading: 'Enduring sensibility, learned from the sea.',
-        ess_body: 'The sea never stands still, yet beneath its motion lies quiet order and rhythm.<br />L’OCEAN waits beyond the froth of passing trends for the quiet rise of structural currents.',
-        ov_eyebrow: '02 · OVERVIEW',
-        ov_heading: 'A Brand Holding Company Connecting<br />and Scaling Diversified Ventures',
-        ov_lead: 'We unite distinct potentials across space, content, and lifestyle under one philosophy and capital base to build resilient brands and enduring business architecture.',
-        ov_p1: 'Long-horizon capital allocation and downside discipline.',
-        ov_p2: 'Cohesive aesthetic and narrative direction across ventures.',
-        ov_p3: 'Ecosystem synergy linking space, IP, and clientele.',
-        diag_caption: 'HOLDING ARCHITECTURE · ARCHIPELAGO MODEL',
-        diag_space: 'Space & Real Estate',
-        diag_content: 'Branding & IP',
-        diag_lifestyle: 'Beauty & Lifestyle',
-        diag_leisure: 'Marine Leisure',
-        diag_horizon: 'THE HORIZON',
-        diag_core_sub: 'Capital Allocation · Risk Governance · Brand Standards',
-        diag_steward: 'OCEAN STEWARDSHIP · Sustainable Circularity',
-        pf_eyebrow: '03 · PORTFOLIO',
-        pf_heading: 'The Archipelago',
-        pf_lead: 'Ventures that appear separate above the surface are linked beneath by a single ridge.',
-        pf_more: 'View Details →',
-        pf_steward_sub: 'Marine ecosystem conservation · Sustainable circularity',
-        pf_steward_badge: 'Group Commitment',
-        pr_eyebrow: '04 · PRINCIPLES',
-        pr_heading: 'Guiding Principles',
-        pr_1_title: 'Discernment',
-        pr_1_concept: 'Line-up & White Water',
-        pr_1_rule: 'We pass over crowded hype and wait calmly at the onset of structural currents.',
-        pr_2_title: 'Order',
-        pr_2_concept: 'Vessel Architecture',
-        pr_2_rule: 'We construct compounding systems, brands, and assets rather than fleeting revenue.',
-        pr_3_title: 'Prudence',
-        pr_3_concept: 'Reef Verification',
-        pr_3_rule: 'The brighter the surface, the deeper we inspect legal and financial risks before moving.',
-        pr_4_title: 'Action & Trust',
-        pr_4_concept: 'Paddling & The One Thing',
-        pr_4_rule: 'We earn lasting trust through restrained language and focused, disciplined execution.',
-        ms_eyebrow: '05 · MILESTONES',
-        ms_heading: 'Milestones',
-        ms_1_title: 'Perspective & Criteria',
-        ms_1_desc: 'Established investment and brand principles rooted in natural order.',
-        ms_2_title: 'Incorporation & BI',
-        ms_2_desc: 'Founded L’OCEAN International Holdings and finalized brand identity.',
-        ms_3_title: 'Core Islands Launch',
-        ms_3_desc: 'Sequential launch and synergy linkage across core business verticals.',
-        ms_4_date: '[YYYY+]',
-        ms_4_title: 'Global Expansion & Stewardship',
-        ms_4_desc: 'International growth and permanent marine conservation programs.',
-        cl_heading: 'We await conversations beyond the horizon.',
+        nav_business: 'Our Business',
+        nav_approach: 'Our Approach',
+        nav_inquiries: 'Inquiries',
+        ov_eyebrow: '01 · OVERVIEW',
+        ov_heading: 'An Operating Holding Company Building and Managing Diverse Ventures',
+        ov_lead: 'L’OCEAN INTERNATIONAL HOLDINGS builds, owns, and operates real-asset and brand-driven businesses across Seoul and Hawaii with disciplined capital allocation and long-term operational stewardship.',
+        ov_p1_t: 'Capital & Structure',
+        ov_p1: 'Disciplined capital allocation backed by conservative legal and financial diligence.',
+        ov_p2_t: 'Direct Operations',
+        ov_p2: 'Hands-on leadership across development, hospitality, and content operations.',
+        ov_p3_t: 'Long-Term Value',
+        ov_p3: 'Compounding durable asset and brand value through long-term ownership.',
+        diag_caption: 'HOLDING ARCHITECTURE',
+        diag_core_sub: 'Planning · Capital Allocation · Risk Governance',
+        diag_horizon: 'OPERATING ENTITIES',
+        diag_moti: 'Real Estate · Seoul',
+        diag_yj: 'Real Estate · Hawaii',
+        diag_seoulline: 'Content Planning',
+        diag_gh: 'Hotel · Hawaii',
+        biz_eyebrow: '02 · OUR BUSINESS',
+        biz_heading: 'Operating Entities',
+        biz_lead: 'Core real-asset development, hospitality, and content entities operating across Seoul and Hawaii.',
+        biz_more: 'View Details →',
+        ap_eyebrow: '03 · OUR APPROACH',
+        ap_heading: 'Our Approach',
+        ap_1_title: 'Discernment',
+        ap_1_rule: 'We avoid short-term market hype and commit only to opportunities backed by structural demand and intrinsic value.',
+        ap_2_title: 'Order',
+        ap_2_rule: 'We build durable operating structures that compound into lasting assets, systems, and brands.',
+        ap_3_title: 'Prudence',
+        ap_3_rule: 'We verify legal and financial downside before upside, making decisions strictly within manageable risk.',
+        ap_4_title: 'Execution & Trust',
+        ap_4_rule: 'We earn long-term partner trust through transparent communication and focused, accountable execution.',
+        cl_heading: 'Partnerships & Official Inquiries',
+        cl_sub: 'For business partnerships, development collaborations, and official IR inquiries.',
         cl_cta: 'Open Official Inquiry',
-        ft_meta: 'L’OCEAN INTERNATIONAL HOLDINGS · Seoul, Republic of Korea · [Address]',
-        dt_role: 'Role',
-        dt_value: 'Value',
-        dt_synergy: 'Synergy',
-        dt_cta: 'Inquire on This Domain',
+        dt_focus: 'Business Scope',
+        dt_region: 'Location',
+        dt_role: 'Role Within Holding Group',
+        dt_cta: 'Inquire on This Entity',
         inq_title: 'Official Inquiry Desk',
         inq_protocol: 'All inquiries are handled confidentially by the Executive Secretariat. Response window: within 2–3 business days.',
-        inq_hq: 'Seoul, Republic of Korea · [Address]<br />Confidential Executive Correspondence',
-        inq_cat: 'Inquiry Category *',
-        cat_ir: 'Capital & IR',
-        cat_partner: 'Strategic Partnership / M&A',
-        cat_brand: 'Brand & Media',
-        cat_general: 'General Executive Inquiry',
-        inq_name: 'Full Name / Title *',
-        inq_org: 'Organization / Institution *',
-        inq_email: 'Official Email Address *',
-        inq_summary: 'Summary / Brief Proposal *',
+        inq_hq: 'Seoul · Honolulu<br />Confidential Executive Correspondence',
+        inq_cat: 'Inquiry Type *',
+        cat_partner: 'Partnership',
+        cat_dev: 'Development',
+        cat_hosp: 'Hospitality',
+        cat_general: 'Media & General',
+        inq_org: 'Organization *',
+        inq_name: 'Name & Title *',
+        inq_email: 'Official Email *',
+        inq_summary: 'Message *',
         inq_consent: 'I consent to confidential review and privacy handling.',
         inq_submit: 'Submit Official Inquiry',
         err_required: 'Please complete all required fields (*) and accept the consent.',
@@ -2422,89 +2217,67 @@
         rc_sub: 'Please retain your reference code below.',
         rc_ref: 'Reference Code',
         rc_time: 'Timestamp',
-        rc_cat: 'Category',
+        rc_cat: 'Inquiry Type',
         rc_sender: 'Sender / Org',
         rc_mailto: 'Dispatch via Email App',
         rc_copy: 'Copy Record',
         rc_reset: 'New Inquiry',
-        rc_note: 'In static HTML mode, your record is prepared locally. Please dispatch via your email client or copy the record above.',
-        toast_copied: 'COPIED',
+        rc_note: 'In static HTML mode, your record is prepared locally. Please dispatch via your email app or copy the record above.',
       },
       jp: {
-        nav_essence: 'Essence',
         nav_overview: 'Overview',
-        nav_portfolio: 'Portfolio',
-        nav_principles: 'Principles',
-        nav_milestones: 'Milestones',
-        nav_inquiry: 'INQUIRY',
-        hero_sub: '流れを読み、静かな秩序を築く。',
-        ess_eyebrow: '01 · ESSENCE',
-        ess_heading: '海から学んだ、長く続く美意識。',
-        ess_body: '海は止まりませんが、静かに見つめればそこには確かな秩序とリズムがあります。<br />エルオーシャンは流行の泡を越え、静かに訪れる大きな潮流を待ちます。',
-        ov_eyebrow: '02 · OVERVIEW',
-        ov_heading: '多様な事業を結び、育て上げる<br />ブランド持株会社',
-        ov_lead: '空間・コンテンツ・ライフスタイルなど異なる産業の可能性を一つの哲学と資本で結び、揺るぎないブランドと事業構造を築きます。',
-        ov_p1: '長期的な資本配分と下方リスクの防御',
-        ov_p2: '一貫した美学と物語で事業の質を定義',
-        ov_p3: '独立したブランド間の空間・IP・顧客連携',
-        diag_caption: 'HOLDING ARCHITECTURE · ARCHIPELAGO MODEL',
-        diag_space: '空間 · 不動産',
-        diag_content: 'ブランディング · IP',
-        diag_lifestyle: 'ビューティー · 消費財',
-        diag_leisure: 'マリンレジャー',
-        diag_horizon: 'THE HORIZON',
-        diag_core_sub: '資本配分 · リスク検証 · 共通ブランド基準',
-        diag_steward: 'OCEAN STEWARDSHIP · 持続可能な循環',
-        pf_eyebrow: '03 · PORTFOLIO',
-        pf_heading: '群島と連盟',
-        pf_lead: '離れて見える事業も、水面下では一つの海底地脈でつながっています。',
-        pf_more: 'View Details →',
-        pf_steward_sub: '海洋生態系保全 · 持続可能な循環',
-        pf_steward_badge: 'Group Commitment',
-        pr_eyebrow: '04 · PRINCIPLES',
-        pr_heading: '事業の基準',
-        pr_1_title: '分別',
-        pr_1_concept: 'ラインナップとホワイトウォーター',
-        pr_1_rule: '過熱した流行の泡をやり過ごし、静かに始まる大きな流れの初動を待ちます。',
-        pr_2_title: '秩序',
-        pr_2_concept: '船（Vessel）の構造',
-        pr_2_rule: '単発の売上ではなく、システム・ブランド・資産として蓄積する構造を築きます。',
-        pr_3_title: '慎重',
-        pr_3_concept: 'リーフ（Reef）点検',
-        pr_3_rule: '華やかな機会ほど水面下の法的・財務的リスクを先に確認します。',
-        pr_4_title: '実行と信頼',
-        pr_4_concept: 'パドリングと核心の一つ',
-        pr_4_rule: '誇張しない言葉と本質に集中した迅速な実行で信頼を築きます。',
-        ms_eyebrow: '05 · MILESTONES',
-        ms_heading: '航路の記録',
-        ms_1_title: '哲学と審美眼の蓄積',
-        ms_1_desc: '海の原理に基づく事業基準と市場分析力の確立',
-        ms_2_title: '持株会社設立およびBI確定',
-        ms_2_desc: 'エルオーシャン・インターナショナル・ホールディングス設立',
-        ms_3_title: '中核事業群の展開と検証',
-        ms_3_desc: '空間・コンテンツ・ライフスタイル事業の順次展開',
-        ms_4_date: '[YYYY+]',
-        ms_4_title: '国内外展開と生態系循環',
-        ms_4_desc: 'グローバル市場展開と海洋保全活動の定着',
-        cl_heading: '水平線の向こうの対話をお待ちしています。',
+        nav_business: 'Our Business',
+        nav_approach: 'Our Approach',
+        nav_inquiries: 'Inquiries',
+        ov_eyebrow: '01 · OVERVIEW',
+        ov_heading: '多様な事業を自ら企画・運営する持株会社',
+        ov_lead: 'L’OCEAN INTERNATIONAL HOLDINGSは、ソウルとハワイを拠点に実物資産およびブランド事業を自ら企画・所有・運営しています。規律ある資本配分と長期的な運営責任により、持続的な価値を築きます。',
+        ov_p1_t: 'Capital & Structure',
+        ov_p1: '厳格な法務・財務検証と効率的な資本配分により安定した事業構造を設計します。',
+        ov_p2_t: 'Direct Operations',
+        ov_p2: '立地分析・企画から開発・ホテル・コンテンツ運営まで自ら主導します。',
+        ov_p3_t: 'Long-Term Value',
+        ov_p3: '短期売却ではなく長期保有と運営高度化を通じて資産とブランド価値を蓄積します。',
+        diag_caption: 'HOLDING ARCHITECTURE',
+        diag_core_sub: '事業企画 · 資本配分 · リスク管理',
+        diag_horizon: 'OPERATING ENTITIES',
+        diag_moti: '不動産開発・ソウル',
+        diag_yj: '不動産開発・ハワイ',
+        diag_seoulline: 'コンテンツ企画',
+        diag_gh: 'ホテル事業・ハワイ',
+        biz_eyebrow: '02 · OUR BUSINESS',
+        biz_heading: '主なグループ会社・事業',
+        biz_lead: 'ソウルおよびハワイにて、実物資産開発、ホテル・ホスピタリティ、コンテンツ企画の中核法人を運営しています。',
+        biz_more: 'View Details →',
+        ap_eyebrow: '03 · OUR APPROACH',
+        ap_heading: '私たちのアプローチ',
+        ap_1_title: '分別',
+        ap_1_rule: '短期的な過熱や流行を追わず、構造的な需要と本質的価値が確認された機会にのみ参入します。',
+        ap_2_title: '秩序',
+        ap_2_rule: '単発の収益にとどまらず、資産・運営体制・ブランドとして長期的に蓄積する事業構造を設計します。',
+        ap_3_title: '慎重',
+        ap_3_rule: '収益性より先に法務・財務リスクと下方耐性を検証し、管理可能な範囲で意思決定を行います。',
+        ap_4_title: '実行と信頼',
+        ap_4_rule: '誇張のない透明な対話と核心に集中した責任ある実行により、パートナーとの長期的な信頼を築きます。',
+        cl_heading: '事業提携・公式お問い合わせ',
+        cl_sub: '事業パートナーシップ、開発プロジェクト協業、公式IRに関するお問い合わせを非公開で承ります。',
         cl_cta: '公式お問い合わせ',
-        ft_meta: 'L’OCEAN INTERNATIONAL HOLDINGS · Seoul, Republic of Korea · [住所入力]',
-        dt_role: 'Role',
-        dt_value: 'Value',
-        dt_synergy: 'Synergy',
-        dt_cta: 'この領域の公式相談',
+        dt_focus: 'Business Scope',
+        dt_region: 'Location',
+        dt_role: 'Role Within Holding Group',
+        dt_cta: 'この事業について問い合わせる',
         inq_title: '公式お問い合わせ窓口',
         inq_protocol: 'すべてのお問い合わせは経営秘書室にて非公開で承ります。返信目安は2〜3営業日です。',
-        inq_hq: 'Seoul, Republic of Korea · [住所入力]<br />Confidential Executive Correspondence',
+        inq_hq: 'Seoul · Honolulu<br />Confidential Executive Correspondence',
         inq_cat: 'お問い合わせ区分 *',
-        cat_ir: 'Capital & IR（投資・資本）',
-        cat_partner: 'Strategic Partnership / M&A（提携）',
-        cat_brand: 'Brand & Media（ブランド・報道）',
-        cat_general: 'General Executive Inquiry（その他公式）',
-        inq_name: 'ご氏名・役職 *',
+        cat_partner: 'Partnership（事業提携）',
+        cat_dev: 'Development（不動産開発）',
+        cat_hosp: 'Hospitality（ホテル事業）',
+        cat_general: 'Media & General（報道・その他）',
         inq_org: 'ご所属・法人名 *',
+        inq_name: 'ご氏名・役職 *',
         inq_email: '公式メールアドレス *',
-        inq_summary: 'ご提案概要・主要議題 *',
+        inq_summary: 'お問い合わせ内容 *',
         inq_consent: '個人情報のお取り扱いと非公開原則に同意します。',
         inq_submit: '公式お問い合わせを送信',
         err_required: '必須項目（*）をご入力の上、同意してください。',
@@ -2513,89 +2286,67 @@
         rc_sub: '下記の受付番号をお控えください。',
         rc_ref: 'Reference Code',
         rc_time: 'Timestamp',
-        rc_cat: 'Category',
+        rc_cat: 'Inquiry Type',
         rc_sender: 'Sender / Org',
         rc_mailto: 'メールアプリで送信',
         rc_copy: '受付内容をコピー',
         rc_reset: '新規作成',
         rc_note: '静的HTMLモードではローカル準備のみとなります。実送信は上記ボタンをご利用ください。',
-        toast_copied: 'COPIED',
       },
       cn: {
-        nav_essence: 'Essence',
         nav_overview: 'Overview',
-        nav_portfolio: 'Portfolio',
-        nav_principles: 'Principles',
-        nav_milestones: 'Milestones',
-        nav_inquiry: 'INQUIRY',
-        hero_sub: '读懂潮汐，构筑静谧秩序。',
-        ess_eyebrow: '01 · ESSENCE',
-        ess_heading: '源自海洋的持久感官。',
-        ess_body: '大海从不止息，但长久凝望，便能看见其中清晰的秩序与律动。<br />L’OCEAN 越过喧嚣泡沫，静候真正的大潮来临。',
-        ov_eyebrow: '02 · OVERVIEW',
-        ov_heading: '连接并培育多元业务的<br />品牌控股集团',
-        ov_lead: '我们将空间、内容与生活方式等不同产业的潜力汇聚于同一理念与资本之下，构筑稳健而持久的品牌与商业架构。',
-        ov_p1: '长期资本配置与下行风险防御',
-        ov_p2: '以一贯的美学与叙事确立品牌质感',
-        ov_p3: '连接独立品牌间的空间、IP 与客群生态',
-        diag_caption: 'HOLDING ARCHITECTURE · ARCHIPELAGO MODEL',
-        diag_space: '空间 · 地产',
-        diag_content: '品牌 · IP',
-        diag_lifestyle: '美妆 · 消费',
-        diag_leisure: '海洋休闲',
-        diag_horizon: 'THE HORIZON',
-        diag_core_sub: '资本配置 · 风险治理 · 统一品牌标准',
-        diag_steward: 'OCEAN STEWARDSHIP · 可持续循环',
-        pf_eyebrow: '03 · PORTFOLIO',
-        pf_heading: '群岛与联盟',
-        pf_lead: '水面之上看似独立的业务，在水面之下由同一条海底地脉相连。',
-        pf_more: 'View Details →',
-        pf_steward_sub: '海洋生态保护 · 可持续循环',
-        pf_steward_badge: 'Group Commitment',
-        pr_eyebrow: '04 · PRINCIPLES',
-        pr_heading: '商业准则',
-        pr_1_title: '明辨',
-        pr_1_concept: '起浪点与白沫',
-        pr_1_rule: '远离过热泡沫，静待结构性大潮的最初启动。',
-        pr_2_title: '秩序',
-        pr_2_concept: '船只（Vessel）结构',
-        pr_2_rule: '构筑可持续沉淀的系统、品牌与资产，而非短暂营收。',
-        pr_3_title: '审慎',
-        pr_3_concept: '暗礁（Reef）核查',
-        pr_3_rule: '愈是光鲜的机会，愈先审视水面之下的法务与财务风险。',
-        pr_4_title: '执行与信任',
-        pr_4_concept: '划水与唯一核心',
-        pr_4_rule: '以克制的语言和聚焦核心的敏捷执行赢得长期信任。',
-        ms_eyebrow: '05 · MILESTONES',
-        ms_heading: '航程记录',
-        ms_1_title: '理念与眼光沉淀',
-        ms_1_desc: '确立源自海洋秩序的商业准则与洞察体系',
-        ms_2_title: '控股公司设立与 BI 确立',
-        ms_2_desc: '设立 L’OCEAN INTERNATIONAL HOLDINGS 并确立品牌标识',
-        ms_3_title: '核心业务群启动与验证',
-        ms_3_desc: '空间、内容与生活方式板块依次落地并实现协同',
-        ms_4_date: '[YYYY+]',
-        ms_4_title: '国内外拓展与生态循环',
-        ms_4_desc: '推进国际市场布局与海洋生态保护常态化',
-        cl_heading: '静候地平线彼端的对话。',
+        nav_business: 'Our Business',
+        nav_approach: 'Our Approach',
+        nav_inquiries: 'Inquiries',
+        ov_eyebrow: '01 · OVERVIEW',
+        ov_heading: '自主策划并运营多元化业务的控股公司',
+        ov_lead: 'L’OCEAN INTERNATIONAL HOLDINGS 以首尔和夏威夷为据点，自主策划、持有并运营实体资产与品牌驱动型业务。我们以审慎的资本配置和长期运营责任为基础，构建可持续的商业价值。',
+        ov_p1_t: 'Capital & Structure',
+        ov_p1: '依托严格的法务与财务尽调及高效资本配置，构建稳健的商业架构。',
+        ov_p2_t: 'Direct Operations',
+        ov_p2: '从选址研判与项目策划到开发、酒店及内容运营全程直接主导。',
+        ov_p3_t: 'Long-Term Value',
+        ov_p3: '摒弃短期套利，通过长期持有与精细化运营持续沉淀资产与品牌价值。',
+        diag_caption: 'HOLDING ARCHITECTURE',
+        diag_core_sub: '项目策划 · 资本配置 · 风险管理',
+        diag_horizon: 'OPERATING ENTITIES',
+        diag_moti: '首尔房地产开发',
+        diag_yj: '夏威夷房地产开发',
+        diag_seoulline: '内容策划',
+        diag_gh: '夏威夷酒店业务',
+        biz_eyebrow: '02 · OUR BUSINESS',
+        biz_heading: '主要子公司及业务',
+        biz_lead: '在首尔与夏威夷布局并运营实体资产开发、酒店运营及内容策划等核心业务主体。',
+        biz_more: 'View Details →',
+        ap_eyebrow: '03 · OUR APPROACH',
+        ap_heading: '我们的经营方式',
+        ap_1_title: '明辨',
+        ap_1_rule: '不追逐短期市场过热与风口，仅在确认结构性需求与本质价值的机会中布局。',
+        ap_2_title: '秩序',
+        ap_2_rule: '不止步于一次性收益，致力于构建能够沉淀为长期资产、运营体系与品牌的可持续架构。',
+        ap_3_title: '审慎',
+        ap_3_rule: '在评估收益前优先核查法务与财务下行风险，始终在可控范围内作出决策。',
+        ap_4_title: '执行与信任',
+        ap_4_rule: '以克制透明的沟通和聚焦核心的稳健执行，与合作伙伴建立长期信任。',
+        cl_heading: '商业合作与官方垂询',
+        cl_sub: '保密受理商业伙伴合作、开发项目协作及官方投资者关系垂询。',
         cl_cta: '提交官方咨询',
-        ft_meta: 'L’OCEAN INTERNATIONAL HOLDINGS · Seoul, Republic of Korea · [详细地址填写]',
-        dt_role: 'Role',
-        dt_value: 'Value',
-        dt_synergy: 'Synergy',
-        dt_cta: '咨询此领域合作',
+        dt_focus: 'Business Scope',
+        dt_region: 'Location',
+        dt_role: 'Role Within Holding Group',
+        dt_cta: '咨询此业务合作',
         inq_title: '官方咨询窗口',
         inq_protocol: '所有咨询均由执行秘书处保密受理与审阅，预计 2–3 个工作日内回复。',
-        inq_hq: 'Seoul, Republic of Korea · [详细地址填写]<br />Confidential Executive Correspondence',
+        inq_hq: 'Seoul · Honolulu<br />Confidential Executive Correspondence',
         inq_cat: '咨询类别 *',
-        cat_ir: 'Capital & IR（投资 · 资本）',
-        cat_partner: 'Strategic Partnership / M&A（战略合作）',
-        cat_brand: 'Brand & Media（品牌 · 媒体）',
-        cat_general: 'General Executive Inquiry（其他官方）',
-        inq_name: '姓名与职务 *',
+        cat_partner: 'Partnership（商业合作）',
+        cat_dev: 'Development（房地产开发）',
+        cat_hosp: 'Hospitality（酒店业务）',
+        cat_general: 'Media & General（媒体与其他）',
         inq_org: '所属机构 / 公司名称 *',
+        inq_name: '姓名与职务 *',
         inq_email: '官方电子邮箱 *',
-        inq_summary: '摘要提案与核心议题 *',
+        inq_summary: '咨询内容 *',
         inq_consent: '我同意个人信息处理及保密审阅原则。',
         inq_submit: '提交官方咨询',
         err_required: '请填写所有必填项（*）并勾选同意选项。',
@@ -2604,206 +2355,454 @@
         rc_sub: '请妥善保存以下受理编号。',
         rc_ref: 'Reference Code',
         rc_time: 'Timestamp',
-        rc_cat: 'Category',
+        rc_cat: 'Inquiry Type',
         rc_sender: 'Sender / Org',
         rc_mailto: '通过邮件应用发送',
         rc_copy: '复制记录',
         rc_reset: '新建咨询',
         rc_note: '当前静态 HTML 模式仅在本地生成记录，请点击上方按钮发送或复制。',
-        toast_copied: 'COPIED',
       },
     };
 
-    /* [수정 가능] 자회사 및 브랜드명: islandsData */
-    const islandsData = [
+    // =========================================================================
+    // 2. Operating Entities Data
+    //    [수정 가능] 추후 로고 이미지가 준비되면 logoImg 경로를 입력하세요.
+    // =========================================================================
+    const businessData = [
       {
-        id: 'space',
+        id: 'moti',
         num: '01',
-        en: 'Space & Real Estate',
-        status: 'Core Foundation',
-        local: { kr: '공간 · 부동산 · 레지던스', en: 'Space · Real Estate · Residence', jp: '空間 · 不動産 · レジデンス', cn: '空间 · 地产 · 品质居所' },
+        region: 'SEOUL, KR',
+        wordmark: 'MOTI',
+        submark: 'REAL ESTATE DEVELOPMENT',
+        logoImg: '',
+        category: {
+          kr: '서울 시행사업',
+          en: 'Real Estate Development, Seoul',
+          jp: '不動産開発事業・ソウル',
+          cn: '首尔房地产开发业务',
+        },
         desc: {
-          kr: '입지 분석과 공간 가치 제고를 통해 실물 자산 기반과 그룹 브랜드 거점을 구축합니다.',
-          en: 'Builds real asset foundations and physical brand hubs through spatial discipline.',
-          jp: '立地分析と空間価値向上により実物資産基盤とブランド拠点を築きます。',
-          cn: '通过选址研判与空间增值，夯实实体资产与品牌物理据点。',
+          kr: '서울 핵심 입지를 중심으로 부동산 개발·시행 프로젝트를 기획하고 수행합니다.',
+          en: 'Plans and executes urban real estate development projects in prime Seoul locations.',
+          jp: 'ソウルの主要立地を中心に不動産開発プロジェクトを企画・推進します。',
+          cn: '聚焦首尔核心地段，策划并执行城市房地产开发项目。',
+        },
+        scope: {
+          kr: '부지 매입, 개발 기획, 인허가 및 시공 관리 등 부동산 시행 전반',
+          en: 'Land acquisition, development planning, permitting, and project delivery.',
+          jp: '用地取得、開発企画、許認可および施工管理を含む開発事業全般',
+          cn: '涵盖地块收购、开发策划、报批及工程管理等全流程开发业务',
+        },
+        location: {
+          kr: '대한민국 서울특별시',
+          en: 'Seoul, Republic of Korea',
+          jp: '大韓民国ソウル特別市',
+          cn: '韩国首尔特别市',
         },
         role: {
-          kr: '부동산 개발·리모델링 및 장기 레지던스 자산을 운영합니다.',
-          en: 'Develops, remodels, and operates prime real estate and residential assets.',
-          jp: '不動産開発・改修およびレジデンス資産を運営します。',
-          cn: '开发、改造并运营优质地产与居所资产。',
-        },
-        value: {
-          kr: '안정적 실물 자산으로 그룹의 재무 하방을 견고하게 지킵니다.',
-          en: 'Protects the group’s financial downside with resilient tangible assets.',
-          jp: '安定した実物資産でグループ全体の財務基盤を守ります。',
-          cn: '以稳健实体资产守护集团财务安全边际。',
-        },
-        synergy: {
-          kr: '그룹 브랜드의 쇼룸, 라운지, 체험 거점으로 연결됩니다.',
-          en: 'Connects as flagship showrooms, lounges, and experiential spaces.',
-          jp: 'グループブランドのショールームや体験拠点として連携します。',
-          cn: '联动成为旗下品牌的旗舰展厅与体验空间。',
+          kr: '국내 핵심 실물 자산 개발을 담당하며 그룹의 장기 자산 기반을 확장합니다.',
+          en: 'Anchors domestic real-asset development and expands the group’s long-term asset base.',
+          jp: '国内の中核実物資産開発を担い、グループの長期資産基盤を拡大します。',
+          cn: '负责韩国本土核心实体资产开发，夯实集团长期资产基础。',
         },
       },
       {
-        id: 'content',
+        id: 'yj',
         num: '02',
-        en: 'Branding & Content',
-        status: 'Strategic Hub',
-        local: { kr: '브랜딩 · 콘텐츠 · IP', en: 'Branding · Content · IP', jp: 'ブランディング · コンテンツ · IP', cn: '品牌 · 内容 · IP' },
+        region: 'HAWAII, US',
+        wordmark: 'YJ LLC',
+        submark: 'REAL ESTATE DEVELOPMENT',
+        logoImg: '',
+        category: {
+          kr: '하와이 시행사업',
+          en: 'Real Estate Development, Hawaii',
+          jp: '不動産開発事業・ハワイ',
+          cn: '夏威夷房地产开发业务',
+        },
         desc: {
-          kr: '그룹의 철학을 언어·시각·콘텐츠로 번역해 전 계열사의 신뢰와 접점을 잇습니다.',
-          en: 'Translates our ethos into language, visuals, and IP across every affiliate.',
-          jp: 'グループの哲学を言語・視覚・コンテンツへ昇華し信頼を結びます。',
-          cn: '将集团理念转化为语言、视觉与 IP，连接全系信任与触点。',
+          kr: '하와이 현지 부동산 시장에서 개발 및 자산 가치 제고 프로젝트를 운영합니다.',
+          en: 'Leads local real estate development and value-add projects in Hawaii.',
+          jp: 'ハワイ現地市場における不動産開発および資産価値向上プロジェクトを運営します。',
+          cn: '在夏威夷本地市场开展房地产开发与资产增值项目。',
+        },
+        scope: {
+          kr: '하와이 현지 부동산 개발, 리모델링 및 실물 자산 포트폴리오 구축',
+          en: 'Local development, redevelopment, and tangible asset portfolio building in Hawaii.',
+          jp: 'ハワイ現地での不動産開発・改修および実物資産ポートフォリオ構築',
+          cn: '夏威夷本地房地产开发、更新改造及实体资产组合构建',
+        },
+        location: {
+          kr: '미국 하와이주',
+          en: 'State of Hawaii, United States',
+          jp: 'アメリカ合衆国ハワイ州',
+          cn: '美国夏威夷州',
         },
         role: {
-          kr: '브랜드 전략, 에디토리얼 콘텐츠, 미디어 IP 사업을 총괄합니다.',
-          en: 'Leads brand strategy, editorial direction, and media IP development.',
-          jp: 'ブランド戦略・編集コンテンツ・メディアIP事業を統括します。',
-          cn: '统筹品牌战略、编辑内容与媒体 IP 开发。',
-        },
-        value: {
-          kr: '신규 사업의 초기 비용을 줄이고 일관된 브랜드 품격을 유지합니다.',
-          en: 'Reduces launch friction while sustaining cohesive institutional poise.',
-          jp: '新規事業の立ち上げ効率を高め、一貫した品格を維持します。',
-          cn: '提升新业务启动效率，维持统一克制的品牌格调。',
-        },
-        synergy: {
-          kr: '공간의 서사를 확장하고 소비재의 가치를 높이는 중심 허브입니다.',
-          en: 'Amplifies spatial storytelling and elevates consumer brand equity.',
-          jp: '空間の物語を広げ消費財の価値を高める中枢ハブです。',
-          cn: '放大空间叙事并提升消费品牌溢价的核心枢纽。',
+          kr: '북미·태평양 거점 실물 자산 개발을 수행하며 그룹의 지역적 포트폴리오를 다변화합니다.',
+          en: 'Executes Pacific real-asset development, diversifying the holding group’s geographic footprint.',
+          jp: '太平洋圏の実物資産開発を担い、グループの地域ポートフォリオを多様化します。',
+          cn: '布局北美及太平洋区域实体资产开发，优化集团地域资产配置。',
         },
       },
       {
-        id: 'lifestyle',
+        id: 'seoulline',
         num: '03',
-        en: 'Beauty & Lifestyle',
-        status: 'Expansion',
-        local: { kr: '뷰티 · 라이프스타일', en: 'Beauty · Lifestyle', jp: 'ビューティー · ライフスタイル', cn: '美妆 · 生活方式' },
+        region: 'SEOUL, KR',
+        wordmark: '서울라인',
+        submark: 'SEOUL LINE · CONTENT & BRAND PLANNING',
+        logoImg: '',
+        category: {
+          kr: '콘텐츠기획',
+          en: 'Content & Brand Planning',
+          jp: 'コンテンツ・ブランド企画',
+          cn: '内容与品牌策划',
+        },
         desc: {
-          kr: '절제된 바다의 감성을 일상 속 제품으로 구현해 국내외 고객과 만납니다.',
-          en: 'Brings restrained marine sensibility into everyday goods for global clientele.',
-          jp: '節度ある海の美意識を日常のプロダクトへ落とし込みます。',
-          cn: '将克制的海洋美学融入日常产品，面向全球客群。',
+          kr: '브랜드 서사와 미디어 콘텐츠를 기획·제작하며 그룹의 대외 커뮤니케이션을 확장합니다.',
+          en: 'Plans and produces brand narratives and media content across digital and offline channels.',
+          jp: 'ブランドストーリーやメディアコンテンツを企画・制作し、発信力を高めます。',
+          cn: '策划并制作品牌叙事与媒体内容，拓展集团对外传播与内容业务。',
+        },
+        scope: {
+          kr: '콘텐츠 기획, 브랜드 스토리텔링, 디지털 미디어 및 IP 프로젝트 제작',
+          en: 'Content planning, brand storytelling, digital media, and IP production.',
+          jp: 'コンテンツ企画、ブランドストーリー構築、デジタルメディアおよびIP制作',
+          cn: '内容策划、品牌叙事、数字媒体及原创 IP 项目制作',
+        },
+        location: {
+          kr: '대한민국 서울특별시',
+          en: 'Seoul, Republic of Korea',
+          jp: '大韓民国ソウル特別市',
+          cn: '韩国首尔特别市',
         },
         role: {
-          kr: '뷰티·라이프스타일 브랜드의 기획, 생산, 글로벌 유통을 전개합니다.',
-          en: 'Develops, produces, and distributes marine heritage consumer goods.',
-          jp: 'マリンヘリテージ消費財の企画・製造・展開を行います。',
-          cn: '负责海洋美学日用消费品的研发、生产与全球分销。',
-        },
-        value: {
-          kr: '일상적인 반복 구매 접점과 글로벌 확장성을 확보합니다.',
-          en: 'Establishes recurring daily touchpoints with global scalability.',
-          jp: '日常的な接点とリピート購買、国際展開力を確保します。',
-          cn: '建立高频日常触点与国际化扩展能力。',
-        },
-        synergy: {
-          kr: '레지던스 어메니티 및 콘텐츠 커머스와 유기적으로 결합합니다.',
-          en: 'Integrates naturally with residential amenities and content commerce.',
-          jp: 'レジデンスのアメニティやコンテンツ販売と連携します。',
-          cn: '与居所礼遇及内容电商自然融合。',
+          kr: '자체 콘텐츠 사업 전개와 더불어 계열사 브랜드 포지셔닝 및 크리에이티브 역량을 지원합니다.',
+          en: 'Drives standalone content ventures while elevating brand positioning across affiliate entities.',
+          jp: '独自コンテンツ事業を展開するとともに、グループ各社のブランド発信力を支えます。',
+          cn: '兼顾独立内容业务发展，并为集团旗下各实体提供品牌定位与创意赋能。',
         },
       },
       {
-        id: 'leisure',
+        id: 'generalhawaii',
         num: '04',
-        en: 'Marine Leisure & Wellness',
-        status: 'Horizon Project',
-        local: { kr: '해양 레저 · 웰니스', en: 'Marine Leisure · Wellness', jp: 'マリンレジャー · ウェルネス', cn: '海洋休闲 · 康养' },
+        region: 'HAWAII, US',
+        wordmark: 'General Hawaii LLC',
+        submark: 'HOSPITALITY & HOTEL OPERATIONS',
+        logoImg: '',
+        category: {
+          kr: '하와이 호텔사업',
+          en: 'Hospitality & Hotel Operations, Hawaii',
+          jp: 'ホテル・ホスピタリティ事業・ハワイ',
+          cn: '夏威夷酒店与款待业务',
+        },
         desc: {
-          kr: '서핑·다이빙·휴식 프로그램을 통해 실제 바다의 경험을 브랜드로 확장합니다.',
-          en: 'Extends real coastal experiences through surfing, diving, and wellness retreats.',
-          jp: 'サーフィンやダイビング等の体験を通じ海の魅力を広げます。',
-          cn: '通过冲浪、潜水与康养项目延伸真实的海洋体验价值。',
+          kr: '하와이 현지 호텔 및 숙박 자산의 운영과 호스피탈리티 서비스를 전개합니다.',
+          en: 'Operates hotel assets and delivers refined hospitality experiences in Hawaii.',
+          jp: 'ハワイ現地のホテル資産運営およびホスピタリティサービスを展開します。',
+          cn: '负责夏威夷本地酒店资产运营及高品质款待服务。',
+        },
+        scope: {
+          kr: '호텔 운영 관리, 고객 경험 설계, 숙박 자산 수익성 최적화',
+          en: 'Hotel operations, guest experience design, and hospitality asset optimization.',
+          jp: 'ホテル運営管理、顧客体験設計、宿泊資産の収益性最適化',
+          cn: '酒店运营管理、宾客体验设计及住宿资产收益优化',
+        },
+        location: {
+          kr: '미국 하와이주',
+          en: 'State of Hawaii, United States',
+          jp: 'アメリカ合衆国ハワイ州',
+          cn: '美国夏威夷州',
         },
         role: {
-          kr: '중장기 해양 체험·휴식 프로그램을 단계적으로 설계합니다.',
-          en: 'A horizon pipeline crafting coastal recreation and recovery programs.',
-          jp: '中長期の海洋体験・休養プログラムを段階的に設計します。',
-          cn: '分阶段规划中长期海洋体验与康养静修项目。',
-        },
-        value: {
-          kr: '관념이 아닌 실제 체험으로 브랜드 팬덤과 깊이를 더합니다.',
-          en: 'Deepens brand affinity through lived ocean experiences.',
-          jp: '実際の体験を通じてブランドへの共感を深めます。',
-          cn: '通过真实体验加深品牌认同与社群深度。',
-        },
-        synergy: {
-          kr: '장기적으로 해안 레지던스 및 해양 보호 활동과 연결됩니다.',
-          en: 'Connects long-term with coastal residences and stewardship efforts.',
-          jp: '長期的には沿岸レジデンスや海洋保全活動と結びつきます。',
-          cn: '长期联动海岸居所与海洋生态保护行动。',
-        },
-      },
-      {
-        id: 'stewardship',
-        num: 'ESG',
-        en: 'Ocean Stewardship',
-        status: 'Group Commitment',
-        local: { kr: '해양 생태계 보호 · 지속 가능한 순환', en: 'Marine Conservation · Circularity', jp: '海洋生態系保全 · 持続可能な循環', cn: '海洋生态保护 · 可持续循环' },
-        desc: {
-          kr: '사업의 수익과 운영 기준을 다시 바다와 사회로 환원하는 그룹 공통 약속입니다.',
-          en: 'Returning value and operational standards back to the ocean and society.',
-          jp: '事業の収益と運営基準を海と社会へ還元する共通方針です。',
-          cn: '将商业收益与运营标准持续回馈海洋与社会的共同承诺。',
-        },
-        role: {
-          kr: '전 계열사의 소재·공간 운영·환원 기준에 지속 가능성을 내재화합니다.',
-          en: 'Embeds sustainability across sourcing, operations, and reinvestment.',
-          jp: '全グループの素材選定・運営基準に持続可能性を組み込みます。',
-          cn: '将可持续原则融入全集团选材、运营与利润反哺。',
-        },
-        value: {
-          kr: '보여주기식 캠페인이 아닌 장기적인 신뢰와 책임을 실현합니다.',
-          en: 'Builds authentic, long-term institutional responsibility.',
-          jp: '一過性の活動ではない長期的な信頼と責任を果たします。',
-          cn: '兑现长期、真诚的机构责任与社会信任。',
-        },
-        synergy: {
-          kr: '모든 L’OCEAN 브랜드가 공유하는 가장 깊은 해저 지맥입니다.',
-          en: 'The deepest shared commitment beneath every L’OCEAN brand.',
-          jp: '全ブランドが共有する最も深い基盤です。',
-          cn: '所有 L’OCEAN 品牌共同坚守的深层根基。',
+          kr: '현지 운영 전문성과 안정적인 서비스 품질을 기반으로 그룹의 지속 가능한 현금흐름을 창출합니다.',
+          en: 'Generates steady operating cash flow through disciplined local hospitality management.',
+          jp: '現地運営の専門性と安定したサービス品質により、グループの持続的なキャッシュフローを創出します。',
+          cn: '依托本地化专业运营与稳定服务品质，为集团创造稳健可持续的现金流。',
         },
       },
     ];
 
     let currentLang = localStorage.getItem('locean_lang') || 'kr';
     if (!translations[currentLang]) currentLang = 'kr';
-    let activeIslandId = 'space';
+    let activeBizId = 'moti';
     let lastReceiptRecord = '';
 
-    // Render 2x2 Portfolio Grid
-    function renderPortfolio() {
-      const grid = document.getElementById('portfolioGrid');
-      const items = islandsData.filter((i) => i.id !== 'stewardship');
-      const moreText = translations[currentLang].pf_more;
+    // =========================================================================
+    // 3. Night Ocean Horizon Canvas (60fps, Responsive)
+    // =========================================================================
+    (function initOceanCanvas() {
+      const canvas = document.getElementById('oceanCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
 
-      grid.innerHTML = items
+      let w = 0;
+      let h = 0;
+      let dpr = 1;
+      let t = 0;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.clientWidth || window.innerWidth;
+        h = canvas.clientHeight || window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function draw() {
+        t += 0.008;
+        const horizonY = h * 0.56;
+
+        // Sky gradient (#0D0D0C -> #111820)
+        const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
+        sky.addColorStop(0, '#0D0D0C');
+        sky.addColorStop(0.7, '#0F1317');
+        sky.addColorStop(1, '#111820');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, horizonY + 1);
+
+        // Ocean gradient (#111820 -> #0D0D0C)
+        const sea = ctx.createLinearGradient(0, horizonY, 0, h);
+        sea.addColorStop(0, '#111820');
+        sea.addColorStop(0.42, '#0E1216');
+        sea.addColorStop(1, '#0D0D0C');
+        ctx.fillStyle = sea;
+        ctx.fillRect(0, horizonY, w, h - horizonY);
+
+        // Subtle champagne-gold horizon glow
+        const hGlow = ctx.createRadialGradient(w * 0.5, horizonY, 0, w * 0.5, horizonY, w * 0.45);
+        hGlow.addColorStop(0, 'rgba(234, 215, 170, 0.12)');
+        hGlow.addColorStop(0.5, 'rgba(201, 176, 122, 0.04)');
+        hGlow.addColorStop(1, 'rgba(13, 13, 12, 0)');
+        ctx.fillStyle = hGlow;
+        ctx.fillRect(0, horizonY - 90, w, 180);
+
+        // Hairline horizon
+        ctx.strokeStyle = 'rgba(234, 215, 170, 0.14)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, horizonY);
+        ctx.lineTo(w, horizonY);
+        ctx.stroke();
+
+        // Shimmering moonlight reflections on gentle water ripples
+        const lines = 26;
+        for (let i = 0; i < lines; i++) {
+          const p = i / lines;
+          const y = horizonY + 8 + Math.pow(p, 1.55) * (h - horizonY - 16);
+          const spread = (0.06 + p * 0.24) * w;
+          const drift = Math.sin(t * 1.4 + i * 0.72) * (10 + p * 22);
+          const shimmer = 0.05 + 0.14 * (0.5 + 0.5 * Math.sin(t * 2.1 + i * 1.3));
+          const len = (18 + p * 90) * (0.65 + 0.35 * Math.cos(t + i));
+
+          const grad = ctx.createLinearGradient(w * 0.5 - spread, y, w * 0.5 + spread, y);
+          grad.addColorStop(0, 'rgba(234, 215, 170, 0)');
+          grad.addColorStop(0.5, `rgba(255, 244, 212, ${shimmer.toFixed(3)})`);
+          grad.addColorStop(1, 'rgba(234, 215, 170, 0)');
+
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 0.8 + p * 0.9;
+          ctx.beginPath();
+          ctx.moveTo(w * 0.5 + drift - len * 0.5, y);
+          ctx.lineTo(w * 0.5 + drift + len * 0.5, y);
+          ctx.stroke();
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      requestAnimationFrame(draw);
+    })();
+
+    // =========================================================================
+    // 4. Interactive 3D Tilt & Gold Spotlight (Desktop Pointer + Mobile Touch/Gyro)
+    // =========================================================================
+    (function initHeroInteractiveGold() {
+      const hero = document.getElementById('hero');
+      const stage = document.getElementById('heroStage');
+      if (!hero || !stage) return;
+
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) return;
+
+      const maxTilt = 6; // Subtle quiet-luxury ±6deg clamp
+
+      function applyTilt(nx, ny) {
+        // nx, ny in [-1, 1]
+        const cx = Math.max(-1, Math.min(1, nx));
+        const cy = Math.max(-1, Math.min(1, ny));
+        const rotY = cx * maxTilt;
+        const rotX = -cy * maxTilt;
+
+        stage.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+        hero.style.setProperty('--spot-x', `${(50 + cx * 28).toFixed(1)}%`);
+        hero.style.setProperty('--spot-y', `${(45 + cy * 22).toFixed(1)}%`);
+        hero.style.setProperty('--sheen-angle', `${(118 + cx * 24).toFixed(1)}deg`);
+      }
+
+      function resetTilt() {
+        stage.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        hero.style.setProperty('--spot-x', '50%');
+        hero.style.setProperty('--spot-y', '45%');
+        hero.style.setProperty('--sheen-angle', '118deg');
+      }
+
+      hero.addEventListener('pointermove', (e) => {
+        const rect = hero.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+        applyTilt(nx, ny);
+      });
+
+      hero.addEventListener('pointerleave', resetTilt);
+
+      hero.addEventListener('touchmove', (e) => {
+        if (!e.touches || !e.touches[0]) return;
+        const rect = hero.getBoundingClientRect();
+        const nx = ((e.touches[0].clientX - rect.left) / rect.width) * 2 - 1;
+        const ny = ((e.touches[0].clientY - rect.top) / rect.height) * 2 - 1;
+        applyTilt(nx, ny);
+      }, { passive: true });
+
+      hero.addEventListener('touchend', resetTilt, { passive: true });
+
+      // Safely guarded subtle DeviceOrientation tilt for mobile/tablet
+      try {
+        if (typeof window.DeviceOrientationEvent !== 'undefined' && typeof window.DeviceOrientationEvent.requestPermission !== 'function') {
+          window.addEventListener('deviceorientation', (e) => {
+            if (typeof e.gamma !== 'number' || typeof e.beta !== 'number') return;
+            const nx = Math.max(-1, Math.min(1, e.gamma / 30));
+            const ny = Math.max(-1, Math.min(1, (e.beta - 45) / 30));
+            applyTilt(nx * 0.7, ny * 0.7);
+          }, { passive: true });
+        }
+      } catch (_) {
+        // Ignore if unsupported or restricted
+      }
+    })();
+
+    // =========================================================================
+    // 5. Header Scroll, Mobile Drawer & Scroll Reveal Observer
+    // =========================================================================
+    const siteHeader = document.getElementById('siteHeader');
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+
+    function handleHeaderScroll() {
+      siteHeader.classList.toggle('scrolled', window.scrollY > 24);
+    }
+    window.addEventListener('scroll', handleHeaderScroll, { passive: true });
+    handleHeaderScroll();
+
+    function setDrawer(open) {
+      mobileDrawer.classList.toggle('open', open);
+      mobileDrawer.setAttribute('aria-hidden', String(!open));
+      hamburgerBtn.setAttribute('aria-expanded', String(open));
+      document.body.classList.toggle('modal-open', open);
+    }
+
+    hamburgerBtn.addEventListener('click', () => {
+      setDrawer(!mobileDrawer.classList.contains('open'));
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => setDrawer(false));
+    });
+
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+    }
+
+    // =========================================================================
+    // 6. Clipboard Helper & Toast
+    // =========================================================================
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg || 'COPIED';
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
+    }
+
+    function copyToClipboard(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('COPIED');
+      } catch (_) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('COPIED')).catch(() => {});
+        }
+      }
+      document.body.removeChild(ta);
+    }
+
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', () => copyToClipboard(btn.dataset.copy));
+    });
+
+    // =========================================================================
+    // 7. Render 2x2 Business Grid & 4-Language Switcher
+    // =========================================================================
+    function renderBusiness() {
+      const grid = document.getElementById('businessGrid');
+      const moreText = translations[currentLang].biz_more;
+
+      grid.innerHTML = businessData
         .map(
           (item) => `
-        <button type="button" class="island-card" data-island="${item.id}">
+        <button type="button" class="biz-card" data-biz="${item.id}">
           <div>
-            <div class="island-top">
-              <span class="island-num">${item.num}</span>
-              <span class="badge">${item.status}</span>
+            <div class="biz-top">
+              <span class="biz-num">${item.num}</span>
+              <span class="badge">${item.region}</span>
             </div>
-            <div class="island-en">${item.en}</div>
-            <div class="island-local">${item.local[currentLang] || item.local.kr}</div>
-            <p class="island-desc">${item.desc[currentLang] || item.desc.kr}</p>
+            <!-- [로고 교체 위치] businessData 의 logoImg 경로를 넣으면 이미지 로고로 자동 전환됩니다. -->
+            ${
+              item.logoImg
+                ? `<img src="${item.logoImg}" alt="${item.wordmark}" style="height:34px;margin-top:24px;object-fit:contain;" />`
+                : `<div class="biz-wordmark">${item.wordmark}<span class="biz-wordmark-sub">${item.submark}</span></div>`
+            }
+            <div class="biz-category">${item.category[currentLang] || item.category.kr}</div>
+            <p class="biz-desc">${item.desc[currentLang] || item.desc.kr}</p>
           </div>
-          <span class="island-foot">${moreText}</span>
+          <span class="biz-foot">${moreText}</span>
         </button>`
         )
         .join('');
 
-      grid.querySelectorAll('[data-island]').forEach((btn) => {
-        btn.addEventListener('click', () => openDetail(btn.dataset.island));
+      grid.querySelectorAll('.biz-card').forEach((card) => {
+        card.addEventListener('click', () => openDetail(card.dataset.biz));
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
       });
     }
 
@@ -2823,10 +2822,10 @@
         btn.classList.toggle('active', btn.dataset.lang === lang);
       });
 
-      renderPortfolio();
+      renderBusiness();
 
       if (document.getElementById('detailModal').classList.contains('open')) {
-        renderDetail(activeIslandId);
+        renderDetail(activeBizId);
       }
     }
 
@@ -2835,199 +2834,21 @@
     });
 
     // =========================================================================
-    // 2. Calm Animated Night Ocean Horizon Canvas (#0D0D0C -> #111820)
-    // =========================================================================
-    const canvas = document.getElementById('oceanCanvas');
-    const ctx = canvas.getContext('2d');
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let cw = 0, ch = 0, t = 0;
-
-    function resizeCanvas() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cw = canvas.offsetWidth;
-      ch = canvas.offsetHeight;
-      canvas.width = Math.max(1, Math.floor(cw * dpr));
-      canvas.height = Math.max(1, Math.floor(ch * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function drawOcean(time) {
-      if (!cw || !ch) return;
-      const horizonY = ch * 0.58;
-
-      // Sky gradient (#0D0D0C -> subtle #111820 abyssal horizon)
-      const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
-      sky.addColorStop(0, '#0D0D0C');
-      sky.addColorStop(0.6, '#0E1216');
-      sky.addColorStop(1, '#111820');
-      ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, cw, horizonY);
-
-      // Slow breathing champagne moonlight glint near horizon center
-      const breathe = 0.13 + Math.sin(time * 0.012) * 0.035;
-      const moon = ctx.createRadialGradient(cw * 0.5, horizonY, 8, cw * 0.5, horizonY, Math.min(cw * 0.44, 520));
-      moon.addColorStop(0, `rgba(234, 215, 170, ${breathe.toFixed(3)})`);
-      moon.addColorStop(0.45, 'rgba(201, 176, 122, 0.045)');
-      moon.addColorStop(1, 'rgba(13, 13, 12, 0)');
-      ctx.fillStyle = moon;
-      ctx.fillRect(0, 0, cw, horizonY + 140);
-
-      // Deep ocean water (#111820 -> #0D0D0C)
-      const sea = ctx.createLinearGradient(0, horizonY, 0, ch);
-      sea.addColorStop(0, '#111820');
-      sea.addColorStop(0.4, '#0E1216');
-      sea.addColorStop(1, '#0D0D0C');
-      ctx.fillStyle = sea;
-      ctx.fillRect(0, horizonY, cw, ch - horizonY);
-
-      // Atmospheric mist band at horizon
-      const mist = ctx.createLinearGradient(0, horizonY - 26, 0, horizonY + 26);
-      mist.addColorStop(0, 'rgba(234, 215, 170, 0)');
-      mist.addColorStop(0.5, 'rgba(234, 215, 170, 0.08)');
-      mist.addColorStop(1, 'rgba(234, 215, 170, 0)');
-      ctx.fillStyle = mist;
-      ctx.fillRect(0, horizonY - 26, cw, 52);
-
-      // Fine horizontal horizon hairline
-      const hLine = ctx.createLinearGradient(0, 0, cw, 0);
-      hLine.addColorStop(0, 'rgba(234,215,170,0)');
-      hLine.addColorStop(0.5, 'rgba(234,215,170,0.32)');
-      hLine.addColorStop(1, 'rgba(234,215,170,0)');
-      ctx.fillStyle = hLine;
-      ctx.fillRect(0, horizonY, cw, 1);
-
-      // Delicate champagne-gold horizontal wave ripples
-      for (let i = 0; i < 15; i++) {
-        const p = i / 14;
-        const yBase = horizonY + 8 + Math.pow(p, 1.55) * (ch - horizonY - 12);
-        const amp = 1.2 + p * 6.5;
-        const speed = 0.007 + (1 - p) * 0.005;
-        const freq = 0.0042 - p * 0.0015;
-        const alpha = 0.04 + (1 - Math.abs(p - 0.35)) * 0.085;
-
-        ctx.beginPath();
-        for (let x = 0; x <= cw; x += 28) {
-          const y = yBase + Math.sin(x * freq + time * speed + i * 1.5) * amp;
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = `rgba(234, 215, 170, ${alpha.toFixed(3)})`;
-        ctx.lineWidth = 0.6 + p * 0.55;
-        ctx.stroke();
-      }
-
-      // Soft reflected gold shimmer streaks
-      for (let s = 0; s < 20; s++) {
-        const sp = s / 20;
-        const sy = horizonY + 12 + Math.pow(sp, 1.4) * (ch - horizonY - 26);
-        const spread = 48 + sp * Math.min(cw * 0.3, 300);
-        const drift = Math.sin(time * 0.013 + s * 2.3) * 16;
-        const sw = 16 + Math.sin(time * 0.019 + s * 1.7) * 12 + sp * 42;
-        const sx = cw * 0.5 + drift + Math.sin(s * 11.3) * spread * 0.45 - sw * 0.5;
-        const sa = 0.05 + (Math.sin(time * 0.025 + s * 2.9) * 0.5 + 0.5) * 0.11;
-
-        ctx.fillStyle = `rgba(234, 215, 170, ${sa.toFixed(3)})`;
-        ctx.fillRect(sx, sy, sw, 1);
-      }
-    }
-
-    function animateOcean() {
-      t += 1;
-      drawOcean(t);
-      requestAnimationFrame(animateOcean);
-    }
-
-    resizeCanvas();
-    drawOcean(0);
-    if (!prefersReduced) animateOcean();
-    window.addEventListener('resize', () => {
-      resizeCanvas();
-      drawOcean(t);
-    });
-
-    // =========================================================================
-    // 3. Header Scroll, Mobile Drawer & Scroll Reveal
-    // =========================================================================
-    const siteHeader = document.getElementById('siteHeader');
-    const syncHeader = () => siteHeader.classList.toggle('scrolled', window.scrollY > 28);
-    window.addEventListener('scroll', syncHeader, { passive: true });
-    syncHeader();
-
-    const hamburgerBtn = document.getElementById('hamburgerBtn');
-    const mobileDrawer = document.getElementById('mobileDrawer');
-    const setDrawer = (open) => {
-      hamburgerBtn.setAttribute('aria-expanded', String(open));
-      mobileDrawer.classList.toggle('open', open);
-      mobileDrawer.setAttribute('aria-hidden', String(!open));
-      document.body.classList.toggle('modal-open', open);
-    };
-    hamburgerBtn.addEventListener('click', () => setDrawer(!mobileDrawer.classList.contains('open')));
-    document.querySelectorAll('.mobile-link').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
-
-    const revealEls = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window && !prefersReduced) {
-      const obs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              obs.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
-      );
-      revealEls.forEach((el) => obs.observe(el));
-    } else {
-      revealEls.forEach((el) => el.classList.add('is-visible'));
-    }
-
-    // =========================================================================
-    // 4. Toast & Clipboard Copy (execCommand fallback)
-    // =========================================================================
-    const toastEl = document.getElementById('toast');
-    let toastTimer = null;
-    function showToast(msg) {
-      toastEl.textContent = msg || translations[currentLang].toast_copied;
-      toastEl.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
-    }
-
-    function copyToClipboard(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast();
-      } catch {}
-      document.body.removeChild(ta);
-    }
-
-    document.querySelectorAll('.copy-btn').forEach((btn) => {
-      btn.addEventListener('click', () => copyToClipboard(btn.dataset.copy));
-    });
-
-    // =========================================================================
-    // 5. Portfolio Detail Modal
+    // 8. Entity Detail Modal
     // =========================================================================
     const detailModal = document.getElementById('detailModal');
     const closeDetailBtn = document.getElementById('closeDetailBtn');
 
     function renderDetail(id) {
-      const item = islandsData.find((x) => x.id === id);
+      const item = businessData.find((x) => x.id === id);
       if (!item) return;
-      activeIslandId = id;
-      document.getElementById('detailBadge').textContent = item.status;
-      document.getElementById('detailEn').textContent = item.en;
-      document.getElementById('detailLocal').textContent = item.local[currentLang] || item.local.kr;
+      activeBizId = id;
+      document.getElementById('detailBadge').textContent = item.region;
+      document.getElementById('detailEn').textContent = item.wordmark;
+      document.getElementById('detailLocal').textContent = item.category[currentLang] || item.category.kr;
+      document.getElementById('detailScope').textContent = item.scope[currentLang] || item.scope.kr;
+      document.getElementById('detailLocation').textContent = item.location[currentLang] || item.location.kr;
       document.getElementById('detailRole').textContent = item.role[currentLang] || item.role.kr;
-      document.getElementById('detailValue').textContent = item.value[currentLang] || item.value.kr;
-      document.getElementById('detailSynergy').textContent = item.synergy[currentLang] || item.synergy.kr;
     }
 
     function openDetail(id) {
@@ -3035,21 +2856,23 @@
       detailModal.classList.add('open');
       document.body.classList.add('modal-open');
     }
+
     function closeDetail() {
       detailModal.classList.remove('open');
       document.body.classList.remove('modal-open');
     }
 
-    document.querySelector('.stewardship-strip').addEventListener('click', () => openDetail('stewardship'));
     closeDetailBtn.addEventListener('click', closeDetail);
-    detailModal.addEventListener('click', (e) => { if (e.target === detailModal) closeDetail(); });
+    detailModal.addEventListener('click', (e) => {
+      if (e.target === detailModal) closeDetail();
+    });
     document.getElementById('detailInquiryBtn').addEventListener('click', () => {
       closeDetail();
       openInquiry();
     });
 
     // =========================================================================
-    // 6. Private Office & IR Inquiry Modal + Receipt Card
+    // 9. Private Office & IR Desk Modal + Engraved Receipt
     // =========================================================================
     const inquiryModal = document.getElementById('inquiryModal');
     const inquiryForm = document.getElementById('inquiryForm');
@@ -3064,6 +2887,7 @@
       inquiryModal.classList.add('open');
       document.body.classList.add('modal-open');
     }
+
     function closeInquiry() {
       inquiryModal.classList.remove('open');
       document.body.classList.remove('modal-open');
@@ -3071,7 +2895,9 @@
 
     document.querySelectorAll('.open-inquiry').forEach((btn) => btn.addEventListener('click', openInquiry));
     document.getElementById('closeInquiryBtn').addEventListener('click', closeInquiry);
-    inquiryModal.addEventListener('click', (e) => { if (e.target === inquiryModal) closeInquiry(); });
+    inquiryModal.addEventListener('click', (e) => {
+      if (e.target === inquiryModal) closeInquiry();
+    });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
@@ -3093,13 +2919,13 @@
     inquiryForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const category = document.getElementById('inqCategory').value;
-      const name = document.getElementById('inqName').value.trim();
       const org = document.getElementById('inqOrg').value.trim();
+      const name = document.getElementById('inqName').value.trim();
       const email = document.getElementById('inqEmail').value.trim();
       const summary = document.getElementById('inqSummary').value.trim();
       const consent = document.getElementById('inqConsent').checked;
 
-      if (!name || !org || !email || !summary || !consent) {
+      if (!org || !name || !email || !summary || !consent) {
         formError.textContent = translations[currentLang].err_required;
         return;
       }
@@ -3122,16 +2948,20 @@
       lastReceiptRecord = [
         `[${refCode}] L'OCEAN INTERNATIONAL HOLDINGS — Official Inquiry`,
         `Timestamp: ${ts}`,
-        `Category: ${category}`,
-        `Name / Title: ${name}`,
+        `Inquiry Type: ${category}`,
         `Organization: ${org}`,
+        `Name / Title: ${name}`,
         `Email: ${email}`,
         ``,
-        `Summary / Proposal:`,
+        `Message:`,
         summary,
       ].join('\n');
 
-      const targetEmail = category.includes('IR') ? 'ir@locean-holdings.example' : 'partners@locean-holdings.example';
+      const targetEmail =
+        category === 'Partnership' || category === 'Development'
+          ? 'partners@locean-holdings.example'
+          : 'office@locean-holdings.example';
+
       document.getElementById('rcMailtoBtn').href =
         `mailto:${targetEmail}?subject=${encodeURIComponent(`[${refCode}] ${category} — ${org}`)}&body=${encodeURIComponent(lastReceiptRecord)}`;
 
@@ -3142,6 +2972,7 @@
     document.getElementById('rcCopyBtn').addEventListener('click', () => {
       if (lastReceiptRecord) copyToClipboard(lastReceiptRecord);
     });
+
     document.getElementById('rcResetBtn').addEventListener('click', () => {
       inquiryForm.reset();
       inquiryForm.style.display = '';
