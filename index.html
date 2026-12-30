@@ -14,10 +14,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://images.unsplash.com https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; base-uri 'self'; form-action 'self' mailto:;" />
 
-  <!-- ============================================================
-       [구글 애널리틱스 GA4]
-       ▼ 추적 ID 변경 시 아래 G-6K6HZKS1CJ 두 곳만 수정하세요.
-       ============================================================ -->
+  <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6K6HZKS1CJ"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -26,13 +23,13 @@
     gtag('config', 'G-6K6HZKS1CJ');
   </script>
 
-  <!-- Favicon: Calligraphic L-Sail-Wave Champagne Gold Emblem on #0D0D0C -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='18' fill='%230D0D0C'/%3E%3Cg transform='translate(10 24) scale(0.5)' fill='%23EAD7AA'%3E%3Cpath d='M84 19 C77 12, 66 10, 56 16 C64 15, 71 19, 73 27 L73 84 C94 94, 128 97, 162 82 C166 80, 170 76, 173 72 C164 78, 152 82, 136 83 C116 84, 97 82, 84 78 Z'/%3E%3Cpath d='M84 19 C105 31, 114 54, 116 82 L109 81 C107 57, 99 38, 84 26 Z'/%3E%3Cpath d='M16 104 C40 82, 68 82, 92 96 C116 110, 146 114, 178 96 C181 94, 184 91, 186 88 C176 99, 152 114, 124 114 C101 114, 84 103, 66 96 C47 89, 31 94, 16 104 Z'/%3E%3C/g%3E%3C/svg%3E" />
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 130'%3E%3Crect width='200' height='130' rx='18' fill='%230D0D0C'/%3E%3Cg fill='%23EAD7AA'%3E%3Cpath d='M84 19 C77 12, 66 10, 56 16 C64 15, 71 19, 73 27 L73 84 C94 94, 128 97, 162 82 C166 80, 170 76, 173 72 C164 78, 152 82, 136 83 C116 84, 97 82, 84 78 Z'/%3E%3Cpath d='M84 19 C105 31, 114 54, 116 82 L109 81 C107 57, 99 38, 84 26 Z'/%3E%3Cpath d='M16 104 C40 82, 68 82, 92 96 C116 110, 146 114, 178 96 C181 94, 184 91, 186 88 C176 99, 152 114, 124 114 C101 114, 84 103, 66 96 C47 89, 31 94, 16 104 Z'/%3E%3C/g%3E%3C/svg%3E" />
 
-  <!-- Google Fonts -->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Jost:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&family=Noto+Serif+KR:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Jost:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+JP:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -41,18 +38,62 @@
       --bg-elevated: #1C1B18;
       --gold-primary: #EAD7AA;
       --gold-secondary: #C9B07A;
-      --gold-bright: #F6EBD0;
-      --border-subtle: rgba(234, 215, 170, 0.16);
-      --border-strong: rgba(234, 215, 170, 0.38);
+      --gold-bright: #FFF4D6;
       --text-primary: #F2EDE1;
       --text-secondary: #B5AE9E;
       --text-muted: #847E70;
+      --border-subtle: rgba(234, 215, 170, 0.14);
+      --border-strong: rgba(234, 215, 170, 0.34);
       --font-display: 'Cinzel', Georgia, serif;
       --font-ui: 'Jost', sans-serif;
       --font-body: 'Jost', 'Noto Sans KR', sans-serif;
       --font-serif-body: 'Cinzel', 'Noto Serif KR', serif;
-      --container: 1180px;
-      --nav-h: 74px;
+      --nav-h: 76px;
+      --container: 1200px;
+    }
+
+    /* ================= Scroll-Interactive Golden Vessel Section (135vh) ================= */
+    .golden-vessel-section {
+      position: relative;
+      height: 135vh;
+      margin-top: -28px;
+      background: #07090C;
+      z-index: 1;
+    }
+    .golden-vessel-sticky {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+    }
+    .golden-vessel-sticky::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 16vh;
+      background: linear-gradient(180deg, #0D0D0C 0%, rgba(13, 13, 12, 0) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .golden-vessel-sticky::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 30vh;
+      background: linear-gradient(180deg, rgba(13, 13, 12, 0) 0%, rgba(13, 13, 12, 0.72) 62%, #0D0D0C 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    #vesselCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    /* Tighten gap right after the 10th business card (CRVV) */
+    #business {
+      padding-bottom: 48px;
     }
 
     html[lang="ko"] { --font-body: 'Noto Sans KR', 'Jost', sans-serif; --font-serif-body: 'Noto Serif KR', 'Cinzel', serif; }
@@ -102,7 +143,7 @@
       font-size: 13px;
       letter-spacing: 0.2em;
     }
-    .header-brand svg { width: 32px; height: 22px; display: block; }
+    .header-brand svg { width: 34px; height: 24px; display: block; }
     .header-right {
       display: flex;
       align-items: center;
@@ -197,7 +238,7 @@
       text-align: center;
     }
 
-    /* ================= Hero (Clean Charcoal Radial, NO lines behind logo) ================= */
+    /* ================= Hero ================= */
     .hero {
       position: relative;
       min-height: 100vh;
@@ -208,7 +249,7 @@
       justify-content: center;
       overflow: hidden;
       background:
-        radial-gradient(ellipse 58% 48% at 50% 45%, rgba(234, 215, 170, 0.055) 0%, rgba(18, 18, 16, 0.45) 48%, rgba(10, 10, 9, 0) 100%),
+        radial-gradient(ellipse 60% 50% at 50% 44%, rgba(234, 215, 170, 0.06) 0%, rgba(18, 18, 16, 0.45) 48%, rgba(10, 10, 9, 0) 100%),
         linear-gradient(180deg, #0A0A09 0%, #10100E 52%, #0D0D0C 100%);
       perspective: 1100px;
     }
@@ -253,29 +294,28 @@
     }
     .logo-halo {
       position: absolute;
-      inset: -14% -12%;
-      background: radial-gradient(circle at var(--gx, 50%) var(--gy, 42%), rgba(234, 215, 170, 0.14) 0%, rgba(201, 176, 122, 0.04) 45%, transparent 72%);
+      inset: -16% -14%;
+      background: radial-gradient(circle at var(--gx, 50%) var(--gy, 42%), rgba(234, 215, 170, 0.16) 0%, rgba(201, 176, 122, 0.04) 45%, transparent 72%);
       pointer-events: none;
       filter: blur(22px);
       z-index: -1;
     }
     .hero-emblem {
-      width: clamp(118px, 14vw, 156px);
+      width: clamp(128px, 15vw, 168px);
       height: auto;
       display: block;
       margin-bottom: clamp(18px, 2.4vw, 26px);
-      filter: drop-shadow(0 0 14px rgba(234, 215, 170, 0.16));
+      filter: drop-shadow(0 0 16px rgba(234, 215, 170, 0.18));
     }
 
-    /* Faithful Lockup Proportion: INTERNATIONAL wider than L'OCEAN */
     .lockup-line-1 {
       font-family: var(--font-display);
       font-weight: 400;
-      font-size: clamp(2.15rem, 4.4vw, 3.6rem);
+      font-size: clamp(2.2rem, 4.5vw, 3.7rem);
       letter-spacing: 0.12em;
       padding-left: 0.12em;
       line-height: 1.05;
-      background: linear-gradient(120deg, #C7B082 0%, #EAD7AA 40%, #F4E6C3 52%, #D8C39A 72%, #BDA678 100%);
+      background: linear-gradient(120deg, #C7B082 0%, #EAD7AA 40%, #F7E9C8 52%, #D8C39A 72%, #BDA678 100%);
       background-size: 220% auto;
       -webkit-background-clip: text;
       background-clip: text;
@@ -286,12 +326,12 @@
     .lockup-line-2 {
       font-family: var(--font-display);
       font-weight: 400;
-      font-size: clamp(1.55rem, 3.3vw, 2.68rem);
+      font-size: clamp(1.58rem, 3.35vw, 2.72rem);
       letter-spacing: 0.13em;
       padding-left: 0.13em;
       line-height: 1.15;
       margin-top: 0.18em;
-      background: linear-gradient(120deg, #C7B082 0%, #EAD7AA 44%, #F4E6C3 54%, #D8C39A 76%, #BDA678 100%);
+      background: linear-gradient(120deg, #C7B082 0%, #EAD7AA 44%, #F7E9C8 54%, #D8C39A 76%, #BDA678 100%);
       background-size: 220% auto;
       -webkit-background-clip: text;
       background-clip: text;
@@ -302,7 +342,7 @@
     .lockup-line-3 {
       font-family: var(--font-ui);
       font-weight: 300;
-      font-size: clamp(0.72rem, 1.35vw, 1.06rem);
+      font-size: clamp(0.74rem, 1.35vw, 1.08rem);
       letter-spacing: 0.45em;
       padding-left: 0.45em;
       color: var(--gold-secondary);
@@ -359,11 +399,12 @@
       100% { transform: scaleY(0.2); transform-origin: bottom; opacity: 0.2; }
     }
 
-    /* ================= Scroll-Interactive Compass Rose Transition ================= */
+    /* ================= Scroll-Interactive Compass Rose Transition (160vh) ================= */
     .brand-visual-section {
       position: relative;
-      height: 210vh;
+      height: 160vh;
       background: var(--bg-primary);
+      z-index: 1;
     }
     .brand-visual-sticky {
       position: sticky;
@@ -373,19 +414,18 @@
       height: 100svh;
       overflow: hidden;
     }
-    /* Bottom seamless linear fade into #0D0D0C */
     .brand-visual-sticky::after {
       content: "";
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 36vh;
+      height: 38vh;
       background: linear-gradient(
         180deg,
         rgba(13, 13, 12, 0) 0%,
-        rgba(13, 13, 12, 0.45) 55%,
-        #0D0D0C 100%
+        rgba(13, 13, 12, 0.38) 58%,
+        rgba(13, 13, 12, 0.88) 100%
       );
       pointer-events: none;
       z-index: 3;
@@ -395,22 +435,6 @@
       height: 100%;
       display: block;
     }
-    .brand-visual-caption {
-      position: absolute;
-      bottom: 11vh;
-      left: 50%;
-      transform: translateX(-50%);
-      text-align: center;
-      font-family: var(--font-display);
-      font-size: clamp(11px, 1.1vw, 13px);
-      letter-spacing: 0.34em;
-      color: var(--gold-primary);
-      opacity: 0;
-      pointer-events: none;
-      white-space: nowrap;
-      z-index: 4;
-      transition: opacity 0.3s ease;
-    }
 
     /* ================= Common Content Sections ================= */
     .content-section {
@@ -418,18 +442,17 @@
       margin: 0 auto;
       padding: clamp(90px, 11vw, 140px) 5vw;
     }
-    /* Seamless light-wash entering OVERVIEW from compass bloom */
+
+    /* Seamless overlap upward over the end of #brand-visual */
     #overview {
       position: relative;
+      z-index: 5;
       max-width: none;
-      padding-left: 0;
-      padding-right: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(234, 215, 170, 0.06) 0%,
-        rgba(234, 215, 170, 0.02) 140px,
-        rgba(13, 13, 12, 0) 280px
-      );
+      margin-top: -24vh;
+      padding: clamp(200px, 24vh, 260px) 0 clamp(90px, 11vw, 140px);
+      background:
+        radial-gradient(ellipse 68% 36% at 50% 8%, rgba(234, 215, 170, 0.14) 0%, rgba(201, 176, 122, 0.04) 44%, rgba(13, 13, 12, 0) 76%),
+        linear-gradient(180deg, rgba(13, 13, 12, 0) 0%, rgba(13, 13, 12, 0.72) 18vh, #0D0D0C 32vh);
     }
     #overview > .section-inner {
       max-width: var(--container);
@@ -471,7 +494,7 @@
       line-height: 1.85;
     }
 
-    /* ================= OVERVIEW (Architectural 3-Column Hairline Grid) ================= */
+    /* ================= OVERVIEW Pillars & OUR APPROACH ================= */
     .pillars-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -540,7 +563,7 @@
       color: var(--text-secondary);
     }
 
-    /* ================= GLOBAL FOOTPRINT (3D Rotating Globe) ================= */
+    /* ================= GLOBAL FOOTPRINT (Smooth 3D Rotating Globe) ================= */
     .footprint-section {
       padding: clamp(92px, 11vw, 136px) 5vw;
       border-top: 1px solid var(--border-subtle);
@@ -560,7 +583,7 @@
     .globe-wrap:active { cursor: grabbing; }
     #globeCanvas { width: 100%; height: 100%; display: block; }
 
-    /* ================= OUR BUSINESS (1-Column Wide Cards with Visible SVG Logos) ================= */
+    /* ================= OUR BUSINESS (1-Column Wide Cards) ================= */
     .business-list {
       display: flex;
       flex-direction: column;
@@ -633,8 +656,49 @@
     }
     .biz-card:hover .biz-arrow { color: var(--gold-bright); transform: translateX(3px); }
 
-    /* ================= INQUIRIES (Border & Text Illumination Only) ================= */
+    /* ================= Scroll-Interactive Golden Vessel Section (170vh) ================= */
+    .golden-vessel-section {
+      position: relative;
+      height: 170vh;
+      background: #07090C;
+      z-index: 1;
+    }
+    .golden-vessel-sticky {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+    }
+    .golden-vessel-sticky::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 22vh;
+      background: linear-gradient(180deg, #0D0D0C 0%, rgba(13, 13, 12, 0) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .golden-vessel-sticky::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 30vh;
+      background: linear-gradient(180deg, rgba(13, 13, 12, 0) 0%, rgba(13, 13, 12, 0.72) 62%, #0D0D0C 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    #vesselCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* ================= INQUIRIES ================= */
     .inquiries-section {
+      position: relative;
+      z-index: 3;
       border-top: 1px solid var(--border-subtle);
       text-align: center;
       max-width: 820px;
@@ -689,7 +753,7 @@
     }
     .footer-link:hover { color: var(--gold-primary); }
 
-    /* ================= Modals ================= */
+    /* ================= Modals (Dedicated Top Bar so × never overlaps photos) ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -712,29 +776,56 @@
       overflow-y: auto;
       background: var(--bg-surface);
       border: 1px solid var(--border-strong);
-      padding: 38px;
       color: var(--text-primary);
     }
-    .modal-close {
-      position: absolute;
-      top: 16px; right: 18px;
-      width: 36px; height: 36px;
-      font-size: 24px;
-      color: var(--text-secondary);
-      display: flex; align-items: center; justify-content: center;
+    .modal-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px 14px 28px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
     }
-    .modal-close:hover { color: var(--gold-primary); }
+    .modal-topbar-label {
+      font-family: var(--font-ui);
+      font-size: 10.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-secondary);
+    }
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      font-size: 24px;
+      line-height: 1;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .modal-close:hover {
+      color: var(--gold-primary);
+      border-color: var(--border-subtle);
+    }
+    .modal-body {
+      padding: 28px 36px 38px;
+    }
 
     .biz-modal-hero {
       position: relative;
       width: 100%;
-      height: 240px;
+      height: 260px;
       margin-bottom: 26px;
       overflow: hidden;
       border: 1px solid var(--border-subtle);
       background: linear-gradient(135deg, #121820 0%, #1C1B18 100%);
     }
-    .biz-modal-hero img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.68) saturate(0.75); display: block; }
+    .biz-modal-hero img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.82) saturate(0.88); display: block; }
     .biz-modal-logo {
       position: absolute;
       bottom: 16px; left: 16px;
@@ -762,7 +853,7 @@
       display: grid;
       grid-template-columns: 0.9fr 1.1fr;
       gap: 34px;
-      margin-top: 16px;
+      margin-top: 18px;
     }
     .inquiry-desk-box {
       border-right: 1px solid var(--border-subtle);
@@ -862,12 +953,16 @@
       .mobile-menu-btn { display: flex; }
       .header-right { gap: 14px; }
       .approach-grid { grid-template-columns: 1fr; }
-      .modal-dialog { padding: 26px 20px; }
+      .modal-body { padding: 20px 20px 28px; }
+      .biz-modal-hero { height: 200px; }
       .biz-modal-meta { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .hero-tagline { flex-direction: column; gap: 6px; letter-spacing: 0.2em; }
-      .brand-visual-section { height: 175vh; }
+      .brand-visual-section { height: 150vh; }
+      .golden-vessel-section { height: 125vh; margin-top: -16px; }
+      #business { padding-bottom: 36px; }
+      #overview { margin-top: -20vh; padding-top: 185px; }
       .biz-card { padding: 20px 18px; }
     }
   </style>
@@ -880,24 +975,24 @@
        ================================================================= -->
   <script>
     window.LOCEAN_CONFIG = {
-      emailGeneral: 'contact@locean-holdings.com',
-      emailIR:      'ir@locean-holdings.com',
-      emailPress:   'press@locean-holdings.com',
-      domain:       'https://locean-holdings.com',
-      addressKR:    '서울특별시 [구 / 도로명 / 상세주소 입력]',
-      addressEN:    'Seoul, Republic of Korea',
-      phone:        '',
-      copyright:    '© 2026 L’OCEAN INTERNATIONAL HOLDINGS. All Rights Reserved.'
+      emailGeneral: 'contact@locintl.com',
+      emailIR:      'ir@locintl.com',
+      emailPress:   'press@locintl.com',
+      domain:       'https://locintl.com',
+      addressKR:    '인천광역시 남동구 성리로6 NK타워 401호',
+      addressEN:    '6, Seongni-ro, Namdong-gu, Incheon, Republic of Korea',
+      phone:        '+82 1551-0650',
+      copyright:    '© 1988 L’OCEAN INTERNATIONAL HOLDINGS. All Rights Reserved.'
     };
   </script>
   <!-- ★★★ 수정 구역 끝 ★★★ -->
 
-  <!-- Shared SVG Emblem Definition -->
+  <!-- Shared Exact Calligraphic L-Sail-Wave SVG Emblem -->
   <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
     <defs>
       <linearGradient id="loceanGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="#C7B082" />
-        <stop offset="48%" stop-color="#F2E4C2" />
+        <stop offset="48%" stop-color="#F6E8C6" />
         <stop offset="100%" stop-color="#C9B07A" />
       </linearGradient>
       <symbol id="locean-emblem" viewBox="0 0 200 130">
@@ -945,7 +1040,7 @@
   </div>
 
   <main>
-    <!-- Hero (Clean seamless deep charcoal gradient, NO lines behind logo) -->
+    <!-- Hero -->
     <section class="hero" id="hero">
       <div class="hero-motes" id="heroMotes" aria-hidden="true"></div>
 
@@ -973,15 +1068,14 @@
       </a>
     </section>
 
-    <!-- Scroll-Interactive Compass Rose Transition (smoothstep radial bloom into OVERVIEW) -->
+    <!-- Scroll-Interactive Compass Rose Transition (160vh, Bright, Caption-Free) -->
     <section class="brand-visual-section" id="brand-visual" aria-label="Brand Visual Transition">
       <div class="brand-visual-sticky">
         <canvas id="compassCanvas"></canvas>
-        <div class="brand-visual-caption" id="compassCaption">DISCERNMENT · ORDER · PRUDENCE · EXECUTION</div>
       </div>
     </section>
 
-    <!-- OVERVIEW (Architectural 3-column hairline grid + translated OUR APPROACH) -->
+    <!-- OVERVIEW (Overlaps seamlessly into the compass bloom) -->
     <section class="content-section" id="overview">
       <div class="section-inner">
         <span class="eyebrow" data-i18n="ov_eyebrow">01 / OVERVIEW</span>
@@ -1036,7 +1130,7 @@
       </div>
     </section>
 
-    <!-- GLOBAL FOOTPRINT (3D Rotating Globe with Visible Continents & Bright Spots) -->
+    <!-- GLOBAL FOOTPRINT (Smooth Anti-Aliased 3D Rotating Globe) -->
     <section class="footprint-section" id="footprint">
       <span class="eyebrow">GLOBAL FOOTPRINT</span>
       <div class="globe-wrap" id="globeWrap">
@@ -1044,14 +1138,21 @@
       </div>
     </section>
 
-    <!-- OUR BUSINESS (1-Column Wide Cards with Visible SVG Logos) -->
+    <!-- OUR BUSINESS (10 Entities starting with SEOULLINE / 서울라인) -->
     <section class="content-section" id="business">
       <span class="eyebrow" data-i18n="biz_eyebrow">02 / OUR BUSINESS</span>
       <h2 class="section-title" data-i18n="biz_title">Operating Portfolio</h2>
       <div class="business-list" id="businessList"></div>
     </section>
 
-    <!-- INQUIRIES (Border & Text Illumination Only) -->
+    <!-- NEW: Scroll-Interactive Golden Vessel in the Dark Ocean (170vh) -->
+    <section class="golden-vessel-section" id="golden-vessel" aria-label="Golden Vessel Visual Transition">
+      <div class="golden-vessel-sticky">
+        <canvas id="vesselCanvas"></canvas>
+      </div>
+    </section>
+
+    <!-- INQUIRIES -->
     <section class="inquiries-section" id="contact">
       <span class="eyebrow" data-i18n="inq_eyebrow">03 / INQUIRIES</span>
       <h2 class="section-title" data-i18n="inq_title">Business Partnerships &amp; Official Inquiries</h2>
@@ -1069,82 +1170,91 @@
     </div>
   </footer>
 
-  <!-- Business Detail Modal -->
+  <!-- Business Detail Modal (Dedicated Top Bar: × never overlaps image) -->
   <div class="modal-backdrop" id="bizModal" role="dialog" aria-modal="true" aria-labelledby="bizModalTitle">
     <div class="modal-dialog">
-      <button class="modal-close" data-close="bizModal" aria-label="Close">&times;</button>
-      <div class="biz-modal-hero">
-        <img id="bizModalImg" src="" alt="" />
-        <div class="biz-modal-logo" id="bizModalLogo"></div>
+      <div class="modal-topbar">
+        <span class="modal-topbar-label" id="bizModalTopLabel">PORTFOLIO</span>
+        <button class="modal-close" data-close="bizModal" aria-label="Close">&times;</button>
       </div>
-      <h3 class="biz-modal-title" id="bizModalTitle"></h3>
-      <div class="biz-modal-sub" id="bizModalSub"></div>
-      <p class="biz-modal-desc" id="bizModalDesc"></p>
-      <dl class="biz-modal-meta">
-        <div><dt data-i18n="meta_sector">Sector</dt><dd id="bizModalSector"></dd></div>
-        <div><dt data-i18n="meta_hq">Headquarters</dt><dd id="bizModalHq"></dd></div>
-      </dl>
+      <div class="modal-body">
+        <div class="biz-modal-hero">
+          <img id="bizModalImg" src="" alt="" />
+          <div class="biz-modal-logo" id="bizModalLogo"></div>
+        </div>
+        <h3 class="biz-modal-title" id="bizModalTitle"></h3>
+        <div class="biz-modal-sub" id="bizModalSub"></div>
+        <p class="biz-modal-desc" id="bizModalDesc"></p>
+        <dl class="biz-modal-meta">
+          <div><dt data-i18n="meta_sector">Sector</dt><dd id="bizModalSector"></dd></div>
+          <div><dt data-i18n="meta_hq">Headquarters</dt><dd id="bizModalHq"></dd></div>
+        </dl>
+      </div>
     </div>
   </div>
 
   <!-- Official Inquiry Modal -->
   <div class="modal-backdrop" id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="inqModalTitle">
     <div class="modal-dialog">
-      <button class="modal-close" data-close="inquiryModal" aria-label="Close">&times;</button>
-      <span class="eyebrow">PRIVATE OFFICE &amp; IR DESK</span>
-      <h3 class="biz-modal-title" id="inqModalTitle" data-i18n="inq_title">Business Partnerships &amp; Official Inquiries</h3>
+      <div class="modal-topbar">
+        <span class="modal-topbar-label">PRIVATE OFFICE &amp; IR DESK</span>
+        <button class="modal-close" data-close="inquiryModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h3 class="biz-modal-title" id="inqModalTitle" data-i18n="inq_title">Business Partnerships &amp; Official Inquiries</h3>
 
-      <div class="inquiry-layout">
-        <div class="inquiry-desk-box">
-          <div>
-            <div class="desk-label">GENERAL INQUIRIES</div>
-            <div class="desk-row"><span data-config-email="emailGeneral"></span><button class="copy-btn" data-copy-key="emailGeneral">COPY</button></div>
+        <div class="inquiry-layout">
+          <div class="inquiry-desk-box">
+            <div>
+              <div class="desk-label">GENERAL INQUIRIES</div>
+              <div class="desk-row"><span data-config-email="emailGeneral"></span><button class="copy-btn" data-copy-key="emailGeneral">COPY</button></div>
+            </div>
+            <div>
+              <div class="desk-label">INVESTOR RELATIONS</div>
+              <div class="desk-row"><span data-config-email="emailIR"></span><button class="copy-btn" data-copy-key="emailIR">COPY</button></div>
+            </div>
+            <div>
+              <div class="desk-label">PRESS &amp; BRAND</div>
+              <div class="desk-row"><span data-config-email="emailPress"></span><button class="copy-btn" data-copy-key="emailPress">COPY</button></div>
+            </div>
+            <div>
+              <div class="desk-label">HEADQUARTERS</div>
+              <p style="font-size:13px; color:var(--text-secondary);" id="modalHqAddress"></p>
+            </div>
           </div>
-          <div>
-            <div class="desk-label">INVESTOR RELATIONS</div>
-            <div class="desk-row"><span data-config-email="emailIR"></span><button class="copy-btn" data-copy-key="emailIR">COPY</button></div>
-          </div>
-          <div>
-            <div class="desk-label">PRESS &amp; BRAND</div>
-            <div class="desk-row"><span data-config-email="emailPress"></span><button class="copy-btn" data-copy-key="emailPress">COPY</button></div>
-          </div>
-          <div>
-            <div class="desk-label">HEADQUARTERS</div>
-            <p style="font-size:13px; color:var(--text-secondary);" id="modalHqAddress"></p>
-          </div>
-        </div>
 
-        <div>
-          <form class="inquiry-form" id="inquiryForm">
-            <div class="form-field">
-              <label for="inqCategory" data-i18n="form_category">Inquiry Category</label>
-              <select id="inqCategory" required>
-                <option value="Strategic Partnership">Strategic Partnership</option>
-                <option value="Real Estate & Development">Real Estate &amp; Development</option>
-                <option value="Venture Capital / IR">Venture Capital / IR</option>
-                <option value="Content & Media">Content &amp; Media</option>
-                <option value="Marine ESG / CRVV">Marine ESG / CRVV</option>
-              </select>
-            </div>
-            <div class="form-field">
-              <label for="inqName" data-i18n="form_name">Name / Organization</label>
-              <input type="text" id="inqName" required maxlength="120" placeholder="Your Name / Company" />
-            </div>
-            <div class="form-field">
-              <label for="inqEmail" data-i18n="form_email">Official Email</label>
-              <input type="email" id="inqEmail" required maxlength="160" placeholder="name@company.com" />
-            </div>
-            <div class="form-field">
-              <label for="inqMessage" data-i18n="form_message">Message</label>
-              <textarea id="inqMessage" rows="4" required maxlength="1500" placeholder="Brief overview of your inquiry..."></textarea>
-            </div>
-            <button type="submit" class="form-submit-btn" data-i18n="form_submit">SUBMIT &amp; GENERATE REFERENCE</button>
-          </form>
+          <div>
+            <form class="inquiry-form" id="inquiryForm">
+              <div class="form-field">
+                <label for="inqCategory" data-i18n="form_category">Inquiry Category</label>
+                <select id="inqCategory" required>
+                  <option value="Strategic Partnership">Strategic Partnership</option>
+                  <option value="Real Estate & Development">Real Estate &amp; Development</option>
+                  <option value="Venture Capital / IR">Venture Capital / IR</option>
+                  <option value="Content & Media">Content &amp; Media</option>
+                  <option value="Marine ESG / CRVV">Marine ESG / CRVV</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="inqName" data-i18n="form_name">Name / Organization</label>
+                <input type="text" id="inqName" required maxlength="120" placeholder="Your Name / Company" />
+              </div>
+              <div class="form-field">
+                <label for="inqEmail" data-i18n="form_email">Official Email</label>
+                <input type="email" id="inqEmail" required maxlength="160" placeholder="name@company.com" />
+              </div>
+              <div class="form-field">
+                <label for="inqMessage" data-i18n="form_message">Message</label>
+                <textarea id="inqMessage" rows="4" required maxlength="1500" placeholder="Brief overview of your inquiry..."></textarea>
+              </div>
+              <button type="submit" class="form-submit-btn" data-i18n="form_submit">SUBMIT &amp; GENERATE REFERENCE</button>
+            </form>
 
-          <div class="receipt-box" id="receiptBox">
-            <div class="receipt-ref" id="receiptRef"></div>
-            <div class="receipt-summary" id="receiptSummary"></div>
-            <a class="form-submit-btn" id="mailtoLaunchBtn" style="display:inline-block; text-align:center;" href="#" rel="noopener noreferrer" data-i18n="form_mailto">OPEN IN EMAIL CLIENT</a>
+            <div class="receipt-box" id="receiptBox">
+              <div class="receipt-ref" id="receiptRef"></div>
+              <div class="receipt-summary" id="receiptSummary"></div>
+              <a class="form-submit-btn" id="mailtoLaunchBtn" style="display:inline-block; text-align:center;" href="#" rel="noopener noreferrer" data-i18n="form_mailto">OPEN IN EMAIL CLIENT</a>
+            </div>
           </div>
         </div>
       </div>
@@ -1154,10 +1264,14 @@
   <!-- Privacy Policy Modal -->
   <div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
     <div class="modal-dialog" style="max-width:600px;">
-      <button class="modal-close" data-close="privacyModal" aria-label="Close">&times;</button>
-      <span class="eyebrow">LEGAL</span>
-      <h3 class="biz-modal-title" id="privacyTitle" data-i18n="privacy_link">PRIVACY POLICY</h3>
-      <p class="biz-modal-desc" id="privacyText" style="font-size:14px; color:var(--text-secondary);"></p>
+      <div class="modal-topbar">
+        <span class="modal-topbar-label">LEGAL</span>
+        <button class="modal-close" data-close="privacyModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h3 class="biz-modal-title" id="privacyTitle" data-i18n="privacy_link">PRIVACY POLICY</h3>
+        <p class="biz-modal-desc" id="privacyText" style="font-size:14px; color:var(--text-secondary);"></p>
+      </div>
     </div>
   </div>
 
@@ -1336,23 +1450,26 @@
       }
     };
 
-    // 10 Operating Entities with bespoke minimalist gold SVG logos
+    // 10 Operating Entities
     const BUSINESS_DATA = [
       {
-        id: 'moti', num: '01', name: 'MOTI',
-        img: 'https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=1200&q=80',
-        logo: `<svg viewBox="0 0 40 40" fill="none" stroke="#EAD7AA" stroke-width="1.8"><rect x="6" y="10" width="11" height="24"/><rect x="23" y="6" width="11" height="28"/><line x1="2" y1="34" x2="38" y2="34"/></svg>`,
+        id: 'seoulline', num: '01',
+        name: { en: 'SEOULLINE', ko: '서울라인', ja: 'SEOULLINE', zh: 'SEOULLINE' },
+        // Seoul Han River aerial skyview & skyline at dusk
+        img: 'https://images.unsplash.com/photo-1546874177-9e664107314e?auto=format&fit=crop&w=1200&q=80',
+        logo: `<svg viewBox="0 0 40 40" fill="none" stroke="#EAD7AA" stroke-width="1.8"><line x1="4" y1="26" x2="36" y2="26"/><path d="M8 26V14l6-4v16M18 26V10h6v16M28 26V16l4 2v8"/><path d="M6 31c6-2 10 2 14 0s8 2 14 0"/></svg>`,
         hq: { en: 'Seoul, Korea', ko: '서울', ja: 'ソウル', zh: '首尔' },
         sector: { en: 'Real Estate Development', ko: '서울 시행사업', ja: 'ソウル不動産開発', zh: '首尔地产开发' },
         desc: {
-          en: 'Executes selective urban real estate development and value-add projects across Seoul.',
-          ko: '서울 핵심 권역의 주거·상업용 부동산 개발 및 시행 사업을 직접 추진합니다.',
-          ja: 'ソウル主要エリアにおける住宅・商業不動産の開発・施行事業を展開します。',
-          zh: '在首尔核心区域直接推进住宅与商业地产开发项目。'
+          en: 'Executes selective urban real estate development and riverside value-add projects across Seoul.',
+          ko: '서울 핵심 권역 및 한강변의 주거·상업용 부동산 개발 및 시행 사업을 직접 추진합니다.',
+          ja: 'ソウル主要エリアおよび漢江沿いにおける住宅・商業不動産の開発・施行事業を展開します。',
+          zh: '在首尔核心区域及汉江沿岸直接推进住宅与商业地产开发项目。'
         }
       },
       {
-        id: 'yj', num: '02', name: 'YJ LLC',
+        id: 'yj', num: '02',
+        name: { en: 'YJ LLC', ko: 'YJ LLC', ja: 'YJ LLC', zh: 'YJ LLC' },
         img: 'https://images.unsplash.com/photo-1507876466758-bc54f384809c?auto=format&fit=crop&w=1200&q=80',
         logo: `<svg viewBox="0 0 40 40" fill="none" stroke="#EAD7AA" stroke-width="1.8"><path d="M8 9l8 12v11M24 9l-8 12"/><path d="M31 9v17c0 4-3 6-6 6"/></svg>`,
         hq: { en: 'Ala Moana, Hawaii', ko: '하와이 알라모아나', ja: 'ハワイ・アラモアナ', zh: '夏威夷阿拉莫阿那' },
@@ -1365,7 +1482,8 @@
         }
       },
       {
-        id: 'josiah', num: '03', name: 'JOSIAH LIGHTHOUSE',
+        id: 'josiah', num: '03',
+        name: { en: 'JOSIAH LIGHTHOUSE', ko: 'JOSIAH LIGHTHOUSE', ja: 'JOSIAH LIGHTHOUSE', zh: 'JOSIAH LIGHTHOUSE' },
         img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
         logo: `<svg viewBox="0 0 40 40" fill="none" stroke="#EAD7AA" stroke-width="1.8"><path d="M16 34l2-22h4l2 22"/><path d="M13 12h14"/><path d="M20 4v4M9 9l4 2M31 9l-4 2"/></svg>`,
         hq: { en: 'Yongsan, Seoul', ko: '서울 용산', ja: 'ソウル・龍山', zh: '首尔龙山' },
@@ -1378,8 +1496,10 @@
         }
       },
       {
-        id: 'jokr', num: '04', name: 'JOKR',
-        img: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=80',
+        id: 'jokr', num: '04',
+        name: { en: 'JOKR', ko: 'JOKR', ja: 'JOKR', zh: 'JOKR' },
+        // K-pop concert live stage
+        img: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1200&q=80',
         logo: `<svg viewBox="0 0 40 40" fill="none" stroke="#EAD7AA" stroke-width="1.8"><polygon points="20,5 34,20 20,35 6,20"/><circle cx="20" cy="20" r="4"/></svg>`,
         hq: { en: 'Cheongdam, Seoul', ko: '서울 청담', ja: 'ソウル・清潭', zh: '首尔清潭' },
         sector: { en: 'Global Content Planning', ko: '글로벌콘텐츠기획', ja: 'グローバルコンテンツ企画', zh: '全球内容策划' },
@@ -1391,8 +1511,10 @@
         }
       },
       {
-        id: 'lgi1', num: '05', name: 'LGI 1',
-        img: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80',
+        id: 'lgi1', num: '05',
+        name: { en: 'LGI 1', ko: 'LGI 1', ja: 'LGI 1', zh: 'LGI 1' },
+        // Waikiki oceanfront hotel
+        img: 'https://images.unsplash.com/photo-1505852679233-d9fd70aff56d?auto=format&fit=crop&w=1200&q=80',
         logo: `<svg viewBox="0 0 40 40" fill="none" stroke="#EAD7AA" stroke-width="1.8"><path d="M6 32V16l14-8 14 8v16"/><path d="M14 32v-9h12v9"/></svg>`,
         hq: { en: 'Waikiki, Hawaii', ko: '하와이 와이키키', ja: 'ハワイ・ワイキキ', zh: '夏威夷威基基' },
         sector: { en: 'Hotel Real Estate Investment', ko: '호텔부동산투자사업', ja: 'ホテル不動産投資', zh: '酒店地产投资' },
@@ -1404,7 +1526,8 @@
         }
       },
       {
-        id: 'lgi2', num: '06', name: 'LGI 2',
+        id: 'lgi2', num: '06',
+        name: { en: 'LGI 2', ko: 'LGI 2', ja: 'LGI 2', zh: 'LGI 2' },
         img: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=1200&q=80',
         logo: `<svg viewBox="0 0 40 40" fill="none" stroke="#EAD7AA" stroke-width="1.8"><path d="M10 34V14l6-4v24M24 34V6l6 4v24"/><line x1="4" y1="34" x2="36" y2="34"/></svg>`,
         hq: { en: 'Manhattan, New York', ko: '뉴욕 맨하탄', ja: 'ニューヨーク・マンハッタン', zh: '纽约曼哈顿' },
@@ -1417,8 +1540,10 @@
         }
       },
       {
-        id: 'lgij1', num: '07', name: 'LGIJ 1',
-        img: 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1200&q=80',
+        id: 'lgij1', num: '07',
+        name: { en: 'LGIJ 1', ko: 'LGIJ 1', ja: 'LGIJ 1', zh: 'LGIJ 1' },
+        // Tokyo skyview
+        img: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=80',
         logo: `<svg viewBox="0 0 40 40" fill="none" stroke="#EAD7AA" stroke-width="1.8"><circle cx="20" cy="20" r="13"/><line x1="20" y1="7" x2="20" y2="33"/><line x1="7" y1="20" x2="33" y2="20"/></svg>`,
         hq: { en: 'Roppongi, Tokyo', ko: '도쿄 롯폰기', ja: '東京・六本木', zh: '东京六本木' },
         sector: { en: 'Real Estate Investment', ko: '도쿄 부동산투자사업', ja: '東京不動産投資', zh: '东京地产投资' },
@@ -1430,8 +1555,10 @@
         }
       },
       {
-        id: 'lgij2', num: '08', name: 'LGIJ 2',
-        img: 'https://images.unsplash.com/photo-1590559899731-a382839e5546?auto=format&fit=crop&w=1200&q=80',
+        id: 'lgij2', num: '08',
+        name: { en: 'LGIJ 2', ko: 'LGIJ 2', ja: 'LGIJ 2', zh: 'LGIJ 2' },
+        // Osaka Kansai
+        img: 'https://images.unsplash.com/photo-1589452271712-64b8a66c7b71?auto=format&fit=crop&w=1200&q=80',
         logo: `<svg viewBox="0 0 40 40" fill="none" stroke="#EAD7AA" stroke-width="1.8"><path d="M6 26h28M10 18h20M14 10h12M8 32h24"/></svg>`,
         hq: { en: 'Osaka, Japan', ko: '오사카', ja: '大阪', zh: '大阪' },
         sector: { en: 'Real Estate Investment', ko: '오사카 부동산투자사업', ja: '大阪不動産投資', zh: '大阪地产投资' },
@@ -1443,7 +1570,8 @@
         }
       },
       {
-        id: 'lgi5', num: '09', name: 'LGI 5',
+        id: 'lgi5', num: '09',
+        name: { en: 'LGI 5', ko: 'LGI 5', ja: 'LGI 5', zh: 'LGI 5' },
         img: 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=1200&q=80',
         logo: `<svg viewBox="0 0 40 40" fill="none" stroke="#EAD7AA" stroke-width="1.8"><path d="M8 30L20 8l12 22H8z"/><line x1="20" y1="8" x2="20" y2="30"/></svg>`,
         hq: { en: 'Singapore', ko: '싱가포르', ja: 'シンガポール', zh: '新加坡' },
@@ -1456,7 +1584,8 @@
         }
       },
       {
-        id: 'crvv', num: '10', name: 'CRVV',
+        id: 'crvv', num: '10',
+        name: { en: 'CRVV', ko: 'CRVV', ja: 'CRVV', zh: 'CRVV' },
         img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80',
         logo: `<svg viewBox="0 0 40 40" fill="none" stroke="#EAD7AA" stroke-width="1.8"><path d="M6 24c6-8 10-8 14 0s8 8 14 0"/><path d="M10 15c5-6 15-6 20 0"/><circle cx="20" cy="28" r="2.5"/></svg>`,
         hq: { en: 'Ala Moana, Hawaii', ko: '하와이 알라모아나', ja: 'ハワイ・アラモアナ', zh: '夏威夷阿拉莫阿那' },
@@ -1495,7 +1624,7 @@
         nameGroup.className = 'biz-name-group';
         const nm = document.createElement('span');
         nm.className = 'biz-name';
-        nm.textContent = item.name;
+        nm.textContent = item.name[currentLang] || item.name.en;
         const hq = document.createElement('span');
         hq.className = 'biz-hq';
         hq.textContent = item.hq[currentLang];
@@ -1577,10 +1706,11 @@
       const img = document.getElementById('bizModalImg');
       img.style.display = 'block';
       img.src = item.img;
-      img.alt = item.name;
+      img.alt = item.name[currentLang] || item.name.en;
       img.onerror = () => { img.style.display = 'none'; };
+      document.getElementById('bizModalTopLabel').textContent = `${item.num} · ${item.hq[currentLang]}`;
       document.getElementById('bizModalLogo').innerHTML = item.logo;
-      document.getElementById('bizModalTitle').textContent = item.name;
+      document.getElementById('bizModalTitle').textContent = item.name[currentLang] || item.name.en;
       document.getElementById('bizModalSub').textContent = item.sector[currentLang];
       document.getElementById('bizModalDesc').textContent = item.desc[currentLang];
       document.getElementById('bizModalSector').textContent = item.sector[currentLang];
@@ -1594,7 +1724,7 @@
     });
     document.getElementById('privacyBtn').addEventListener('click', () => openModal('privacyModal'));
 
-    // Toast & Copy (execCommand fallback for iframe reliability)
+    // Toast & Copy
     const toast = document.getElementById('toast');
     let toastTimer;
     function showToast(msg) {
@@ -1639,7 +1769,7 @@
       showToast('REFERENCE ISSUED');
     });
 
-    // Hero Interactive 3D Tilt & 14 Floating Gold Particles
+    // Hero Interactive 3D Tilt & Floating Gold Particles
     const logoStage = document.getElementById('logoStage');
     const logoHalo = document.getElementById('logoHalo');
     const heroEl = document.getElementById('hero');
@@ -1672,11 +1802,15 @@
       moteWrap.appendChild(m);
     }
 
-    // ================= Scroll-Interactive Compass Rose + Smoothstep Gradient Bloom =================
+    function smoothstep(edge0, edge1, x) {
+      const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+      return t * t * (3 - 2 * t);
+    }
+
+    // ================= Scroll-Interactive Compass Rose (160vh, Bright Multi-Layer Bloom) =================
     const cSec = document.getElementById('brand-visual');
     const cCanvas = document.getElementById('compassCanvas');
     const cCtx = cCanvas.getContext('2d');
-    const cCaption = document.getElementById('compassCaption');
 
     function resizeCompass() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1685,100 +1819,109 @@
     }
     resizeCompass();
 
-    function smoothstep(edge0, edge1, x) {
-      const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
-      return t * t * (3 - 2 * t);
-    }
-
     function drawCompass(progress) {
       const w = cCanvas.width, h = cCanvas.height;
       cCtx.clearRect(0, 0, w, h);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       const cx = w * 0.5, cy = h * 0.5;
-      const baseR = Math.min(w, h) * (0.18 + progress * 0.16);
+      const baseR = Math.min(w, h) * (0.18 + progress * 0.17);
 
-      // Smooth fade-in and fade-out
-      const fadeIn = smoothstep(0.0, 0.18, progress);
-      const fadeOut = 1 - smoothstep(0.76, 1.0, progress);
+      const fadeIn = smoothstep(0.0, 0.14, progress);
+      const fadeOut = 1 - smoothstep(0.80, 1.0, progress);
       const alpha = fadeIn * fadeOut;
 
-      // Smooth radial champagne-gold bloom (0.60 -> 0.86 brightens, 0.84 -> 1.0 fades seamlessly)
-      const bloomIn = smoothstep(0.60, 0.86, progress);
-      const bloomFade = 1 - smoothstep(0.84, 1.0, progress);
-      const bloomAlpha = bloomIn * bloomFade;
-
-      // Core glow
-      const bg = cCtx.createRadialGradient(cx, cy, 4, cx, cy, baseR * 2.2);
-      bg.addColorStop(0, `rgba(234, 215, 170, ${0.14 * alpha})`);
-      bg.addColorStop(0.5, `rgba(201, 176, 122, ${0.05 * alpha})`);
-      bg.addColorStop(1, 'rgba(13, 13, 12, 0)');
-      cCtx.fillStyle = bg;
+      const coreGlow = cCtx.createRadialGradient(cx, cy, 4, cx, cy, baseR * 2.6);
+      coreGlow.addColorStop(0, `rgba(255, 244, 214, ${0.34 * alpha})`);
+      coreGlow.addColorStop(0.28, `rgba(234, 215, 170, ${0.20 * alpha})`);
+      coreGlow.addColorStop(0.6, `rgba(201, 176, 122, ${0.08 * alpha})`);
+      coreGlow.addColorStop(1, 'rgba(13, 13, 12, 0)');
+      cCtx.fillStyle = coreGlow;
       cCtx.fillRect(0, 0, w, h);
 
       cCtx.save();
       cCtx.translate(cx, cy);
 
-      // Rotating armillary rings
+      const rayGrad = cCtx.createRadialGradient(0, 0, 0, 0, 0, baseR * 2.2);
+      rayGrad.addColorStop(0, `rgba(255, 244, 214, ${0.65 * alpha})`);
+      rayGrad.addColorStop(1, 'rgba(234, 215, 170, 0)');
+      cCtx.strokeStyle = rayGrad;
+      cCtx.lineWidth = 1.4 * dpr;
+      cCtx.beginPath();
+      cCtx.moveTo(-baseR * 2.1, 0); cCtx.lineTo(baseR * 2.1, 0);
+      cCtx.moveTo(0, -baseR * 2.1); cCtx.lineTo(0, baseR * 2.1);
+      cCtx.stroke();
+
+      cCtx.shadowColor = 'rgba(234, 215, 170, 0.72)';
+      cCtx.shadowBlur = 12 * dpr;
       for (let i = 0; i < 3; i++) {
         cCtx.save();
-        cCtx.rotate((progress * (i % 2 === 0 ? 1.4 : -1.1)) + i * 0.45);
-        cCtx.strokeStyle = `rgba(234, 215, 170, ${(0.28 - i * 0.06) * alpha})`;
-        cCtx.lineWidth = 1.2;
+        cCtx.rotate((progress * (i % 2 === 0 ? 1.6 : -1.25)) + i * 0.45);
+        cCtx.strokeStyle = `rgba(255, 238, 196, ${(0.48 - i * 0.08) * alpha})`;
+        cCtx.lineWidth = 1.5 * dpr;
         cCtx.beginPath();
         cCtx.ellipse(0, 0, baseR * (1 + i * 0.14), baseR * (0.36 + i * 0.22), 0, 0, Math.PI * 2);
         cCtx.stroke();
         cCtx.restore();
       }
 
-      // 8-point golden compass rose
-      cCtx.rotate(progress * Math.PI * 0.45);
+      cCtx.save();
+      cCtx.rotate(progress * Math.PI * 0.55);
       for (let i = 0; i < 8; i++) {
         const a = (i * Math.PI) / 4;
-        const len = i % 2 === 0 ? baseR * 0.92 : baseR * 0.56;
+        const len = i % 2 === 0 ? baseR * 0.96 : baseR * 0.60;
         cCtx.save();
         cCtx.rotate(a);
-        cCtx.fillStyle = `rgba(234, 215, 170, ${(i % 2 === 0 ? 0.62 : 0.34) * alpha})`;
+        cCtx.fillStyle = `rgba(255, 241, 204, ${(i % 2 === 0 ? 0.88 : 0.52) * alpha})`;
         cCtx.beginPath();
         cCtx.moveTo(0, -len);
-        cCtx.lineTo(baseR * 0.055, 0);
-        cCtx.lineTo(0, baseR * 0.08);
-        cCtx.lineTo(-baseR * 0.055, 0);
+        cCtx.lineTo(baseR * 0.06, 0);
+        cCtx.lineTo(0, baseR * 0.085);
+        cCtx.lineTo(-baseR * 0.06, 0);
         cCtx.closePath();
         cCtx.fill();
         cCtx.restore();
       }
+      cCtx.restore();
 
-      // Outer meridian circle & 6 glowing nodes
-      cCtx.strokeStyle = `rgba(234, 215, 170, ${0.26 * alpha})`;
-      cCtx.lineWidth = 1.4;
+      cCtx.strokeStyle = `rgba(234, 215, 170, ${0.46 * alpha})`;
+      cCtx.lineWidth = 1.6 * dpr;
       cCtx.beginPath();
       cCtx.arc(0, 0, baseR, 0, Math.PI * 2);
       cCtx.stroke();
 
       for (let i = 0; i < 6; i++) {
-        const a = (i * Math.PI * 2) / 6 + progress * 0.9;
+        const a = (i * Math.PI * 2) / 6 + progress * 1.1;
         const nx = Math.cos(a) * baseR;
         const ny = Math.sin(a) * baseR;
-        cCtx.fillStyle = `rgba(255, 244, 214, ${0.85 * alpha})`;
+        const nh = cCtx.createRadialGradient(nx, ny, 0, nx, ny, 14 * dpr);
+        nh.addColorStop(0, `rgba(255, 250, 230, ${0.95 * alpha})`);
+        nh.addColorStop(1, 'rgba(234, 215, 170, 0)');
+        cCtx.fillStyle = nh;
         cCtx.beginPath();
-        cCtx.arc(nx, ny, 3.2, 0, Math.PI * 2);
+        cCtx.arc(nx, ny, 14 * dpr, 0, Math.PI * 2);
+        cCtx.fill();
+
+        cCtx.fillStyle = `rgba(255, 252, 238, ${alpha})`;
+        cCtx.beginPath();
+        cCtx.arc(nx, ny, 3.4 * dpr, 0, Math.PI * 2);
         cCtx.fill();
       }
       cCtx.restore();
 
-      // Seamless radial bloom fading softly into #0D0D0C
+      const bloomIn = smoothstep(0.55, 0.84, progress);
+      const bloomFade = 1 - smoothstep(0.84, 1.0, progress);
+      const bloomAlpha = bloomIn * bloomFade;
       if (bloomAlpha > 0.001) {
-        const bloomRadius = Math.max(w, h) * (0.45 + bloomIn * 0.65);
+        const bloomRadius = Math.max(w, h) * (0.48 + bloomIn * 0.72);
         const bloom = cCtx.createRadialGradient(cx, cy, 0, cx, cy, bloomRadius);
-        bloom.addColorStop(0, `rgba(255, 244, 214, ${0.38 * bloomAlpha})`);
-        bloom.addColorStop(0.32, `rgba(234, 215, 170, ${0.20 * bloomAlpha})`);
-        bloom.addColorStop(0.68, `rgba(201, 176, 122, ${0.06 * bloomAlpha})`);
+        bloom.addColorStop(0, `rgba(255, 246, 218, ${0.58 * bloomAlpha})`);
+        bloom.addColorStop(0.32, `rgba(234, 215, 170, ${0.32 * bloomAlpha})`);
+        bloom.addColorStop(0.66, `rgba(201, 176, 122, ${0.10 * bloomAlpha})`);
         bloom.addColorStop(1, 'rgba(13, 13, 12, 0)');
         cCtx.fillStyle = bloom;
         cCtx.fillRect(0, 0, w, h);
       }
-
-      cCaption.style.opacity = (progress > 0.2 && progress < 0.85) ? (fadeOut * 0.9).toFixed(3) : 0;
     }
 
     function onScrollCompass() {
@@ -1789,40 +1932,201 @@
     window.addEventListener('scroll', onScrollCompass, { passive: true });
     onScrollCompass();
 
-    // ================= 3D Rotating Canvas Globe WITH REAL CONTINENTS & BRIGHT SPOTS =================
+    // ================= Scroll-Interactive Golden L'OCEAN Logo Emblem in the Dark Ocean (135vh) =================
+    const vSec = document.getElementById('golden-vessel');
+    const vCanvas = document.getElementById('vesselCanvas');
+    const vCtx = vCanvas.getContext('2d');
+    let vesselDpr = 1;
+    let vesselProgress = 0;
+    let vesselTime = 0;
+
+    // Exact L'OCEAN CI boat-logo emblem paths (viewBox 0 0 200 130)
+    const LOCEAN_PATHS = {
+      stem: new Path2D('M84 19 C77 12, 66 10, 56 16 C64 15, 71 19, 73 27 L73 84 C94 94, 128 97, 162 82 C166 80, 170 76, 173 72 C164 78, 152 82, 136 83 C116 84, 97 82, 84 78 Z'),
+      sail: new Path2D('M84 19 C105 31, 114 54, 116 82 L109 81 C107 57, 99 38, 84 26 Z'),
+      wave: new Path2D('M16 104 C40 82, 68 82, 92 96 C116 110, 146 114, 178 96 C181 94, 184 91, 186 88 C176 99, 152 114, 124 114 C101 114, 84 103, 66 96 C47 89, 31 94, 16 104 Z')
+    };
+
+    // Pre-seeded golden embers rising around the emerging L'OCEAN logo
+    const VESSEL_EMBERS = Array.from({ length: 30 }, (_, i) => ({
+      x: 0.14 + ((i * 37) % 72) / 100,
+      yBase: 0.16 + ((i * 53) % 66) / 100,
+      r: 0.9 + (i % 4) * 0.55,
+      speed: 0.28 + (i % 5) * 0.12,
+      drift: (i % 2 === 0 ? 1 : -1) * (0.015 + (i % 3) * 0.008)
+    }));
+
+    function resizeVessel() {
+      vesselDpr = Math.min(window.devicePixelRatio || 1, 2);
+      vCanvas.width = Math.max(1, Math.round(vCanvas.clientWidth * vesselDpr));
+      vCanvas.height = Math.max(1, Math.round(vCanvas.clientHeight * vesselDpr));
+    }
+    resizeVessel();
+
+    function onScrollVessel() {
+      const r = vSec.getBoundingClientRect();
+      const total = Math.max(1, vSec.offsetHeight - window.innerHeight);
+      vesselProgress = Math.max(0, Math.min(1, -r.top / total));
+    }
+    window.addEventListener('scroll', onScrollVessel, { passive: true });
+    onScrollVessel();
+
+    function drawGoldenVessel() {
+      const w = vCanvas.width, h = vCanvas.height;
+      const dpr = vesselDpr;
+      const p = vesselProgress;
+      vesselTime += 0.016;
+
+      // Visibility & golden illumination curve driven by scroll
+      const emerge = smoothstep(0.02, 0.58, p);
+      const radiance = smoothstep(0.22, 0.76, p);
+      const outroFade = 1 - smoothstep(0.84, 1.0, p);
+      const vis = emerge * outroFade;
+
+      const horizonY = h * 0.60;
+
+      // Abyssal night sky
+      const sky = vCtx.createLinearGradient(0, 0, 0, horizonY);
+      sky.addColorStop(0, '#07080A');
+      sky.addColorStop(0.65, '#0C1219');
+      sky.addColorStop(1, '#121A24');
+      vCtx.fillStyle = sky;
+      vCtx.fillRect(0, 0, w, h);
+
+      // Deep ocean water
+      const sea = vCtx.createLinearGradient(0, horizonY, 0, h);
+      sea.addColorStop(0, '#0B121A');
+      sea.addColorStop(0.5, '#080B0F');
+      sea.addColorStop(1, '#0D0D0C');
+      vCtx.fillStyle = sea;
+      vCtx.fillRect(0, horizonY, w, h - horizonY);
+
+      // Warm champagne-gold radial bloom behind the emerging L'OCEAN boat-logo
+      const cx = w * 0.5;
+      const cy = horizonY - Math.min(w, h) * 0.05 + (1 - emerge) * h * 0.06;
+      const auraR = Math.min(w, h) * (0.30 + radiance * 0.36);
+      const aura = vCtx.createRadialGradient(cx, cy - auraR * 0.08, 4, cx, cy, auraR);
+      aura.addColorStop(0, `rgba(255, 244, 212, ${0.46 * radiance * outroFade})`);
+      aura.addColorStop(0.32, `rgba(234, 215, 170, ${0.24 * radiance * outroFade})`);
+      aura.addColorStop(0.68, `rgba(201, 176, 122, ${0.07 * vis})`);
+      aura.addColorStop(1, 'rgba(7, 9, 12, 0)');
+      vCtx.fillStyle = aura;
+      vCtx.fillRect(0, 0, w, h);
+
+      // Subtle diagonal champagne-gold light rays
+      if (radiance > 0.02) {
+        vCtx.save();
+        vCtx.translate(cx, cy - Math.min(w, h) * 0.10);
+        const rayAlpha = 0.095 * radiance * outroFade;
+        for (let i = -2; i <= 2; i++) {
+          const ang = -Math.PI / 2 + i * 0.24 + Math.sin(vesselTime * 0.4 + i) * 0.02;
+          const rLen = Math.max(w, h) * 0.55;
+          const rg = vCtx.createLinearGradient(0, 0, Math.cos(ang) * rLen, Math.sin(ang) * rLen);
+          rg.addColorStop(0, `rgba(255, 243, 206, ${rayAlpha * 1.85})`);
+          rg.addColorStop(1, 'rgba(234, 215, 170, 0)');
+          vCtx.fillStyle = rg;
+          vCtx.beginPath();
+          vCtx.moveTo(0, 0);
+          vCtx.lineTo(Math.cos(ang - 0.05) * rLen, Math.sin(ang - 0.05) * rLen);
+          vCtx.lineTo(Math.cos(ang + 0.05) * rLen, Math.sin(ang + 0.05) * rLen);
+          vCtx.closePath();
+          vCtx.fill();
+        }
+        vCtx.restore();
+      }
+
+      // Draw the exact calligraphic L'OCEAN boat-shaped CI logo emblem
+      const logoScale = (Math.min(w, h) * 0.44 / 200) * (0.86 + emerge * 0.14);
+      const bobY = Math.sin(vesselTime * 1.15) * 4 * dpr;
+
+      vCtx.save();
+      vCtx.translate(cx, horizonY + bobY + (1 - emerge) * 32 * dpr - 98 * logoScale * 0.52);
+      vCtx.scale(logoScale, logoScale);
+      vCtx.translate(-100, -64);
+
+      const logoFill = vCtx.createLinearGradient(16, 12, 186, 118);
+      logoFill.addColorStop(0, `rgba(199, 176, 130, ${0.95 * vis})`);
+      logoFill.addColorStop(0.45, `rgba(255, 245, 214, ${1.0 * vis})`);
+      logoFill.addColorStop(0.75, `rgba(234, 215, 170, ${0.98 * vis})`);
+      logoFill.addColorStop(1, `rgba(189, 166, 120, ${0.92 * vis})`);
+
+      // Outer luminous bloom pass
+      vCtx.shadowColor = `rgba(255, 238, 194, ${0.95 * radiance * vis})`;
+      vCtx.shadowBlur = (14 + radiance * 28) * dpr;
+      vCtx.fillStyle = logoFill;
+      vCtx.fill(LOCEAN_PATHS.stem);
+      vCtx.fill(LOCEAN_PATHS.sail);
+      vCtx.fill(LOCEAN_PATHS.wave);
+
+      // Crisp rim highlight stroke pass
+      vCtx.shadowBlur = 0;
+      vCtx.strokeStyle = `rgba(255, 250, 232, ${0.55 * radiance * vis})`;
+      vCtx.lineWidth = 0.85;
+      vCtx.stroke(LOCEAN_PATHS.stem);
+      vCtx.stroke(LOCEAN_PATHS.sail);
+      vCtx.stroke(LOCEAN_PATHS.wave);
+      vCtx.restore();
+
+      // Shimmering golden water reflections & ripples beneath horizon
+      vCtx.save();
+      for (let i = 0; i < 22; i++) {
+        const frac = i / 22;
+        const ry = horizonY + 8 * dpr + Math.pow(frac, 1.35) * (h - horizonY) * 0.62;
+        const span = (120 + frac * 340) * (logoScale * 0.55);
+        const shift = Math.sin(vesselTime * (1.2 + frac * 0.9) + i * 1.3) * (8 + frac * 18) * dpr;
+        const rAlpha = (1 - frac * 0.82) * (0.14 + 0.36 * radiance) * outroFade;
+        vCtx.strokeStyle = `rgba(234, 215, 170, ${rAlpha})`;
+        vCtx.lineWidth = (1.1 + frac * 1.4) * dpr;
+        vCtx.beginPath();
+        vCtx.moveTo(cx - span * 0.5 + shift, ry);
+        vCtx.lineTo(cx + span * 0.5 + shift, ry);
+        vCtx.stroke();
+      }
+      vCtx.restore();
+
+      // Rising golden embers
+      if (vis > 0.02) {
+        VESSEL_EMBERS.forEach((em, idx) => {
+          const ex = (em.x + Math.sin(vesselTime * em.speed + idx) * em.drift) * w;
+          const ey = ((em.yBase - vesselTime * 0.03 * em.speed - p * 0.14) % 1 + 1) % 1 * (horizonY * 1.05);
+          const ea = (0.2 + 0.58 * radiance) * vis * (0.55 + 0.45 * Math.sin(vesselTime * 2 + idx));
+          vCtx.fillStyle = `rgba(255, 243, 208, ${ea})`;
+          vCtx.beginPath();
+          vCtx.arc(ex, ey, em.r * dpr, 0, Math.PI * 2);
+          vCtx.fill();
+        });
+      }
+
+      requestAnimationFrame(drawGoldenVessel);
+    }
+    drawGoldenVessel();
+
+    // ================= Ultra-Smooth Anti-Aliased 3D Rotating Globe =================
     const gWrap = document.getElementById('globeWrap');
     const gCanvas = document.getElementById('globeCanvas');
     const gCtx = gCanvas.getContext('2d');
+    let globeDpr = 1;
     function resizeGlobe() {
       const size = Math.min(gWrap.clientWidth || 540, 680);
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      gCanvas.width = size * dpr;
-      gCanvas.height = size * dpr;
+      globeDpr = Math.min(window.devicePixelRatio || 2, 3);
+      gCanvas.width = Math.round(size * globeDpr);
+      gCanvas.height = Math.round(size * globeDpr);
     }
     resizeGlobe();
 
-    // Simplified world continent polygons [lat, lon]
     const CONTINENTS = [
-      // North America
-      [[70,-162],[72,-128],[62,-108],[60,-80],[50,-56],[42,-70],[34,-77],[25,-80],[28,-96],[18,-96],[10,-84],[9,-78],[16,-94],[22,-106],[32,-117],[42,-124],[54,-130],[60,-148],[64,-166]],
-      // South America
-      [[11,-74],[10,-62],[4,-52],[-6,-35],[-16,-39],[-24,-44],[-34,-54],[-46,-66],[-55,-68],[-44,-74],[-30,-71],[-16,-74],[-4,-81],[4,-77]],
-      // Europe
-      [[36,-9],[43,-9],[48,-5],[54,4],[60,5],[69,18],[70,32],[58,34],[48,26],[42,28],[38,24],[42,14],[44,8],[40,0],[36,-5]],
-      // Africa
-      [[35,-6],[37,10],[32,16],[31,32],[22,37],[12,44],[2,45],[-10,40],[-24,35],[-34,20],[-22,14],[-6,12],[4,9],[5,-4],[10,-15],[21,-17],[30,-10]],
-      // Asia / Eurasia (with Korea peninsula & Southeast Asia)
-      [[42,28],[55,34],[66,58],[72,96],[70,136],[66,172],[58,158],[52,140],[42,131],[38,129],[35,129],[35,126],[39,124],[38,118],[32,122],[22,114],[20,106],[10,105],[2,103],[8,99],[16,96],[22,90],[16,81],[8,77],[22,69],[26,56],[30,48],[36,36]],
-      // Japan islands
-      [[45,142],[42,145],[40,141],[35,140],[33,130],[35,132],[38,138],[42,140]],
-      // Australia
-      [[-12,131],[-12,136],[-18,146],[-26,153],[-36,150],[-38,142],[-34,135],[-32,126],[-34,115],[-22,114],[-14,124]],
-      // Greenland
-      [[81,-44],[75,-18],[64,-38],[60,-44],[68,-53],[76,-68]]
+      [[70,-163],[71,-152],[70,-138],[72,-126],[68,-115],[63,-105],[61,-94],[59,-82],[56,-76],[51,-68],[50,-56],[46,-60],[43,-66],[41,-71],[38,-75],[34,-77],[29,-81],[25,-80],[27,-83],[30,-89],[28,-96],[23,-97],[19,-96],[15,-89],[11,-84],[9,-78],[14,-86],[17,-95],[20,-105],[25,-109],[31,-114],[32,-117],[37,-122],[43,-124],[49,-125],[54,-130],[58,-137],[60,-148],[61,-158],[64,-166]],
+      [[11,-74],[10,-67],[9,-61],[5,-54],[1,-49],[-4,-38],[-9,-35],[-16,-39],[-23,-43],[-29,-49],[-35,-54],[-42,-63],[-49,-67],[-55,-68],[-51,-74],[-43,-74],[-34,-72],[-24,-71],[-15,-75],[-5,-81],[2,-79],[7,-77]],
+      [[36,-9],[40,-9],[44,-9],[47,-4],[51,1],[54,6],[57,9],[60,5],[64,10],[68,16],[70,26],[69,34],[63,34],[56,32],[49,28],[44,28],[41,28],[38,24],[37,15],[41,14],[44,9],[42,3],[38,0],[36,-5]],
+      [[35,-6],[37,4],[37,10],[32,16],[31,26],[31,32],[25,35],[18,38],[12,44],[8,49],[2,45],[-6,39],[-14,40],[-22,35],[-29,31],[-34,24],[-34,18],[-26,15],[-17,12],[-6,12],[2,9],[5,1],[5,-6],[9,-14],[16,-17],[23,-16],[30,-10]],
+      [[42,28],[49,31],[56,34],[62,42],[67,56],[71,72],[73,94],[73,118],[71,140],[68,162],[65,176],[60,165],[56,158],[51,142],[44,135],[40,130],[37,129],[35,129],[35,126],[38,125],[40,124],[39,119],[36,120],[32,122],[27,120],[22,114],[20,106],[15,109],[10,106],[4,103],[1,103],[6,100],[13,100],[17,96],[22,90],[18,84],[12,80],[8,77],[15,74],[22,69],[25,62],[26,56],[29,49],[32,44],[36,36],[40,30]],
+      [[45,142],[43,145],[41,141],[38,141],[36,140],[34,136],[33,131],[34,130],[36,136],[39,139],[42,140]],
+      [[-12,131],[-12,136],[-15,142],[-19,147],[-24,152],[-30,153],[-35,151],[-38,145],[-36,138],[-33,132],[-32,125],[-34,115],[-26,113],[-20,118],[-15,125]],
+      [[81,-44],[78,-26],[72,-20],[65,-36],[60,-44],[64,-52],[71,-56],[77,-66]]
     ];
 
     const GLOBE_HUBS = [
-      { label: 'MOTI · JOSIAH · JOKR', lat: 37.56, lon: 126.97, ids: ['moti', 'josiah', 'jokr'] },
+      { label: 'SEOULLINE · JOSIAH · JOKR', lat: 37.56, lon: 126.97, ids: ['seoulline', 'josiah', 'jokr'] },
       { label: 'LGIJ 1', lat: 35.66, lon: 139.73, ids: ['lgij1'] },
       { label: 'LGIJ 2', lat: 34.69, lon: 135.50, ids: ['lgij2'] },
       { label: 'LGI 5', lat: 1.35, lon: 103.82, ids: ['lgi5'] },
@@ -1847,7 +2151,7 @@
       const mx = (e.clientX - r.left) * dpr;
       const my = (e.clientY - r.top) * dpr;
       for (const s of projectedSpots) {
-        if (Math.hypot(mx - s.x, my - s.y) < 38) {
+        if (Math.hypot(mx - s.x, my - s.y) < 38 * globeDpr) {
           const item = BUSINESS_DATA.find(b => b.id === s.hub.ids[0]);
           if (item) openBizModal(item);
           break;
@@ -1865,37 +2169,56 @@
       };
     }
 
+    function drawSmoothPolygon(poly, r, cx, cy, viewLon) {
+      const pts = poly.map(([lat, lon]) => proj(lat, lon, r, cx, cy, viewLon));
+      if (!pts.some(p => p.z > 0)) return;
+      gCtx.beginPath();
+      let started = false;
+      for (let i = 0; i <= pts.length; i++) {
+        const cur = pts[i % pts.length];
+        if (cur.z >= 0) {
+          if (!started) { gCtx.moveTo(cur.x, cur.y); started = true; }
+          else gCtx.lineTo(cur.x, cur.y);
+        } else {
+          const len = Math.hypot(cur.x - cx, cur.y - cy) || 1;
+          const rx = cx + ((cur.x - cx) / len) * r;
+          const ry = cy + ((cur.y - cy) / len) * r;
+          if (!started) { gCtx.moveTo(rx, ry); started = true; }
+          else gCtx.lineTo(rx, ry);
+        }
+      }
+      gCtx.closePath();
+      gCtx.fill();
+      gCtx.stroke();
+    }
+
     let globePulse = 0;
     function drawGlobe() {
       const w = gCanvas.width, h = gCanvas.height;
       const cx = w * 0.5, cy = h * 0.5;
       const r = Math.min(w, h) * 0.40;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       gCtx.clearRect(0, 0, w, h);
 
-      // Sphere ocean gradient
       const sph = gCtx.createRadialGradient(cx - r * 0.25, cy - r * 0.25, r * 0.1, cx, cy, r);
-      sph.addColorStop(0, '#1B2430');
-      sph.addColorStop(0.68, '#0F151C');
+      sph.addColorStop(0, '#1D2734');
+      sph.addColorStop(0.68, '#0F151D');
       sph.addColorStop(1, '#090908');
       gCtx.fillStyle = sph;
       gCtx.beginPath();
       gCtx.arc(cx, cy, r, 0, Math.PI * 2);
       gCtx.fill();
 
-      // Clip inside globe for graticules & landmasses
       gCtx.save();
       gCtx.beginPath();
       gCtx.arc(cx, cy, r, 0, Math.PI * 2);
       gCtx.clip();
 
-      // Graticule lines
-      gCtx.strokeStyle = 'rgba(234, 215, 170, 0.09)';
-      gCtx.lineWidth = 1;
+      gCtx.strokeStyle = 'rgba(234, 215, 170, 0.08)';
+      gCtx.lineWidth = 0.9 * globeDpr;
       for (let lat = -60; lat <= 60; lat += 30) {
         gCtx.beginPath();
         let started = false;
-        for (let lon = -180; lon <= 180; lon += 6) {
+        for (let lon = -180; lon <= 180; lon += 4) {
           const p = proj(lat, lon, r, cx, cy, rotLon);
           if (p.z > 0) { if (!started) { gCtx.moveTo(p.x, p.y); started = true; } else gCtx.lineTo(p.x, p.y); }
           else started = false;
@@ -1905,7 +2228,7 @@
       for (let lon = -180; lon < 180; lon += 30) {
         gCtx.beginPath();
         let started = false;
-        for (let lat = -85; lat <= 85; lat += 6) {
+        for (let lat = -85; lat <= 85; lat += 4) {
           const p = proj(lat, lon, r, cx, cy, rotLon);
           if (p.z > 0) { if (!started) { gCtx.moveTo(p.x, p.y); started = true; } else gCtx.lineTo(p.x, p.y); }
           else started = false;
@@ -1913,43 +2236,23 @@
         gCtx.stroke();
       }
 
-      // Draw visible world continents with golden coastlines
-      CONTINENTS.forEach(poly => {
-        gCtx.beginPath();
-        let anyVisible = false;
-        let started = false;
-        for (let i = 0; i <= poly.length; i++) {
-          const [lat, lon] = poly[i % poly.length];
-          const p = proj(lat, lon, r, cx, cy, rotLon);
-          if (p.z > 0) {
-            anyVisible = true;
-            if (!started) { gCtx.moveTo(p.x, p.y); started = true; }
-            else gCtx.lineTo(p.x, p.y);
-          } else {
-            started = false;
-          }
-        }
-        if (anyVisible) {
-          gCtx.fillStyle = 'rgba(201, 176, 122, 0.18)';
-          gCtx.fill();
-          gCtx.strokeStyle = 'rgba(234, 215, 170, 0.48)';
-          gCtx.lineWidth = 1.2 * dpr;
-          gCtx.stroke();
-        }
-      });
+      gCtx.lineJoin = 'round';
+      gCtx.lineCap = 'round';
+      gCtx.fillStyle = 'rgba(201, 176, 122, 0.17)';
+      gCtx.strokeStyle = 'rgba(234, 215, 170, 0.44)';
+      gCtx.lineWidth = 1.15 * globeDpr;
+      CONTINENTS.forEach(poly => drawSmoothPolygon(poly, r, cx, cy, rotLon));
       gCtx.restore();
 
-      // Rim outline
       gCtx.strokeStyle = 'rgba(234, 215, 170, 0.36)';
-      gCtx.lineWidth = 1.5 * dpr;
+      gCtx.lineWidth = 1.5 * globeDpr;
       gCtx.beginPath();
       gCtx.arc(cx, cy, r, 0, Math.PI * 2);
       gCtx.stroke();
 
-      // Draw bright multi-layer glowing beacon spots & company names
       projectedSpots = [];
       globePulse += 0.045;
-      gCtx.font = `500 ${11 * dpr}px Jost, sans-serif`;
+      gCtx.font = `500 ${11 * globeDpr}px Jost, sans-serif`;
       gCtx.textAlign = 'center';
 
       GLOBE_HUBS.forEach((hub, idx) => {
@@ -1958,50 +2261,48 @@
           const alpha = Math.min(1, p.z / (r * 0.42));
           const wave = 0.5 + 0.5 * Math.sin(globePulse + idx * 1.1);
 
-          // Wide radial golden bloom halo
-          const halo = gCtx.createRadialGradient(p.x, p.y, 1, p.x, p.y, 26 * dpr);
-          halo.addColorStop(0, `rgba(255, 246, 218, ${0.85 * alpha})`);
-          halo.addColorStop(0.35, `rgba(234, 215, 170, ${0.42 * alpha})`);
+          const halo = gCtx.createRadialGradient(p.x, p.y, 1, p.x, p.y, 28 * globeDpr);
+          halo.addColorStop(0, `rgba(255, 246, 218, ${0.9 * alpha})`);
+          halo.addColorStop(0.35, `rgba(234, 215, 170, ${0.46 * alpha})`);
           halo.addColorStop(1, 'rgba(234, 215, 170, 0)');
           gCtx.fillStyle = halo;
           gCtx.beginPath();
-          gCtx.arc(p.x, p.y, 26 * dpr, 0, Math.PI * 2);
+          gCtx.arc(p.x, p.y, 28 * globeDpr, 0, Math.PI * 2);
           gCtx.fill();
 
-          // Pulsing sonar ring
-          gCtx.strokeStyle = `rgba(255, 240, 198, ${(0.65 - wave * 0.45) * alpha})`;
-          gCtx.lineWidth = 1.4 * dpr;
+          gCtx.strokeStyle = `rgba(255, 240, 198, ${(0.7 - wave * 0.48) * alpha})`;
+          gCtx.lineWidth = 1.4 * globeDpr;
           gCtx.beginPath();
-          gCtx.arc(p.x, p.y, (7 + wave * 12) * dpr, 0, Math.PI * 2);
+          gCtx.arc(p.x, p.y, (7 + wave * 13) * globeDpr, 0, Math.PI * 2);
           gCtx.stroke();
 
-          // Bright ivory core dot
-          gCtx.fillStyle = `rgba(255, 250, 232, ${alpha})`;
+          gCtx.fillStyle = `rgba(255, 251, 234, ${alpha})`;
           gCtx.beginPath();
-          gCtx.arc(p.x, p.y, 4.2 * dpr, 0, Math.PI * 2);
+          gCtx.arc(p.x, p.y, 4.2 * globeDpr, 0, Math.PI * 2);
           gCtx.fill();
 
-          // Crisp glowing label
           gCtx.save();
-          gCtx.shadowColor = 'rgba(234, 215, 170, 0.85)';
-          gCtx.shadowBlur = 8 * dpr;
-          gCtx.fillStyle = `rgba(255, 244, 214, ${0.98 * alpha})`;
-          gCtx.fillText(hub.label, p.x, p.y - 14 * dpr);
+          gCtx.shadowColor = 'rgba(234, 215, 170, 0.9)';
+          gCtx.shadowBlur = 9 * globeDpr;
+          gCtx.fillStyle = `rgba(255, 246, 220, ${0.98 * alpha})`;
+          gCtx.fillText(hub.label, p.x, p.y - 14 * globeDpr);
           gCtx.restore();
 
           projectedSpots.push({ x: p.x, y: p.y, hub });
         }
       });
 
-      if (!dragging) rotLon += 0.16;
+      if (!dragging) rotLon += 0.14;
       requestAnimationFrame(drawGlobe);
     }
     drawGlobe();
 
     window.addEventListener('resize', () => {
       resizeCompass();
+      resizeVessel();
       resizeGlobe();
       onScrollCompass();
+      onScrollVessel();
     });
 
     // Initialize (English default)
